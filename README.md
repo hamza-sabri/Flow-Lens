@@ -4,7 +4,9 @@ A Claude skill that maps a data or code pipeline from source to output as one in
 
 Point Claude at a codebase and ask something like *"where do we lose data in this pipeline?"*. Claude reads the code, asks a few sharp questions, traces every hop, and builds a **lens**: a zoomable map you can click into until you reach the exact lines of code behind each step.
 
-![The overview map of the demo pipeline](docs/demo-map.png)
+![Flow-Lens demo: data flowing along the wires, zooming from the overview into a step and down to its code, then back out and filtering by lane](docs/demo.gif)
+
+*The demo lens: data flows along every wire, a click zooms into a step and down to the exact code with its finding, Back zooms out, and the lane filter keeps one lane on screen.*
 
 ## What you get
 

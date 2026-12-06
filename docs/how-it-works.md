@@ -38,6 +38,8 @@ A risk stays a risk until someone measures it.
 
 ## Anatomy of a lens page
 
+![The overview of the demo lens](demo-map.png)
+
 | Part | What it shows |
 |---|---|
 | Header | A headline that states the worst finding, a short lede, and up to 5 top cards ranked by business impact. The first card spans the full width when the count is odd. |
