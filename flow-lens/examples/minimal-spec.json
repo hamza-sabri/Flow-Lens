@@ -1,0 +1,10 @@
+{"meta":{"title":"Minimal lens","headline":"Orders lose their currency when no FX rate exists that day","lede":"Smallest useful spec: one lane, three blocks, two findings. Built from `demo-src/`.","kpis":[{"v":"1 confirmed","l":"orders without an FX rate are dropped in an INNER JOIN","loss":true}],"unit":"orders/day","pathMap":[["","demo-src/"]]},
+ "tree":{"id":"root","t":"Orders to API","kind":"Whole system","d":"Two steps in the warehouse, then the API.","rows":["Dedup","Convert","Serve"],"lanes":[{"id":"main","name":"Orders"}],
+  "edges":[{"a":"dedup","b":"fx","l":"one row per order"},{"a":"fx","b":"api","l":"orders in USD","leak":["fx-drop"]}],
+  "kids":[
+   {"id":"dedup","t":"Union + dedup","s":"latest version per order","at":[0,0],"kind":"SQL","d":"Keeps the latest version of each order.","code":[{"f":"warehouse/build_orders.sql","a":1,"b":10,"title":"Union and dedup"}]},
+   {"id":"fx","t":"Convert to USD","s":"INNER JOIN ref.fx_daily","at":[0,1],"kind":"SQL","d":"Joins the daily FX table.","code":[{"f":"warehouse/build_orders.sql","a":11,"b":20,"title":"FX join"}]},
+   {"id":"api","t":"Revenue API","s":"average order value","at":[0,2],"kind":"API","d":"Serves average order value per store.","code":[{"f":"api/orders_api.py","a":1,"b":22}]}]},
+ "findings":[
+  {"id":"fx-drop","sev":"loss","node":"fx","leak":"no FX rate → dropped","tags":[],"hl":[["warehouse/build_orders.sql",18,20]],"t":"Orders in a currency with no FX rate that day vanish","p":"The FX join is INNER, so a missing rate removes the order.","n":"","w":"Orders in less common currencies","x":"LEFT JOIN and fall back to the last known rate, flagged."},
+  {"id":"dedup-good","sev":"good","node":"dedup","leak":"","tags":[],"hl":[["warehouse/build_orders.sql",9,9]],"t":"Dedup keeps the latest version of each order","p":"Edits replace earlier rows instead of doubling them.","n":"","w":"","x":"Keep this pattern."}]}

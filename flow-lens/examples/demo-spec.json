@@ -1,0 +1,487 @@
+{
+ "meta": {
+  "title": "Orders Lens (demo)",
+  "headline": "Orders lose cents, stores and currencies on the way to the revenue API, and nobody counts them",
+  "lede": "A made-up two-channel orders pipeline, read from the files in `demo-src/`. Click any block to zoom in, and keep going until you reach the code.",
+  "kpis": [
+   {
+    "v": "every app order",
+    "l": "has its cents cut off by `int()` before it reaches the warehouse",
+    "loss": true
+   },
+   {
+    "v": "new stores",
+    "l": "drop out of web orders in an INNER JOIN until `dim.stores` catches up",
+    "loss": true
+   },
+   {
+    "v": "4 risks",
+    "l": "can lose or bend data depending on what arrives; none sized yet"
+   },
+   {
+    "v": "1 good",
+    "l": "dedup keeps the latest version of each order"
+   }
+  ],
+  "unit": "orders/day",
+  "pathMap": [
+   [
+    "",
+    "demo-src/"
+   ]
+  ],
+  "coverageLede": "Demo only: the map covers every file in `demo-src/`. A real run lists what it did not reach here.",
+  "notes": [
+   {
+    "h": "Read this before acting",
+    "items": [
+     "Numbers in this demo are invented to show the layout.",
+     "Risks have no number until someone measures them."
+    ]
+   },
+   {
+    "h": "How to read the map",
+    "items": [
+     "Blue dots move along each wire in the direction data flows.",
+     "A red drip is a confirmed loss; an amber drip is an unsized risk.",
+     "Open the code to see the exact lines each finding points at."
+    ]
+   }
+  ]
+ },
+ "tree": {
+  "id": "root",
+  "t": "Orders pipeline",
+  "kind": "Whole system",
+  "d": "Web and app orders are cleaned per channel, merged and deduplicated in the warehouse, converted to USD and served by the revenue API.",
+  "lanes": [
+   {
+    "id": "web",
+    "name": "Web"
+   },
+   {
+    "id": "app",
+    "name": "App"
+   }
+  ],
+  "rows": [
+   "Sources",
+   "Ingest",
+   "Warehouse",
+   "Serving"
+  ],
+  "edges": [
+   {
+    "a": "w-src",
+    "b": "w-ingest",
+    "l": "120k orders/day",
+    "v": 120000
+   },
+   {
+    "a": "w-ingest",
+    "b": "wh",
+    "l": "stores we know",
+    "leak": [
+     "web-join"
+    ]
+   },
+   {
+    "a": "a-src",
+    "b": "a-ingest",
+    "l": "45k events/day",
+    "v": 45000
+   },
+   {
+    "a": "a-ingest",
+    "b": "wh",
+    "l": "whole units only",
+    "leak": [
+     "app-int"
+    ]
+   },
+   {
+    "a": "wh",
+    "b": "api",
+    "l": "orders in USD"
+   }
+  ],
+  "kids": [
+   {
+    "id": "w-src",
+    "t": "Web sources",
+    "s": "checkout + partner marketplace",
+    "at": [
+     0,
+     0
+    ],
+    "modes": [
+     "web"
+    ],
+    "kind": "Source group",
+    "v": 120000,
+    "d": "Two web feeds land in raw.web_orders. Block size is orders per day.",
+    "layout": "bubbles",
+    "kids": [
+     {
+      "id": "w-checkout",
+      "t": "Checkout",
+      "s": "raw.web_orders · first party",
+      "v": 112000,
+      "kind": "Source",
+      "d": "Orders placed on the site."
+     },
+     {
+      "id": "w-partners",
+      "t": "Partner marketplace",
+      "s": "raw.web_orders · partner = true",
+      "v": 8000,
+      "kind": "Source",
+      "d": "Orders forwarded by partners."
+     }
+    ]
+   },
+   {
+    "id": "w-ingest",
+    "t": "web_orders.sql",
+    "s": "joins stores, keeps yesterday",
+    "at": [
+     0,
+     1
+    ],
+    "modes": [
+     "web"
+    ],
+    "kind": "SQL",
+    "d": "Selects yesterday's web orders and attaches the store's region.",
+    "code": [
+     {
+      "f": "ingest/web_orders.sql",
+      "a": 1,
+      "b": 13,
+      "title": "Web ingest query"
+     }
+    ]
+   },
+   {
+    "id": "a-src",
+    "t": "App events",
+    "s": "order events from the mobile app",
+    "at": [
+     1,
+     0
+    ],
+    "modes": [
+     "app"
+    ],
+    "kind": "Source",
+    "v": 45000,
+    "d": "JSON events, one per order change."
+   },
+   {
+    "id": "a-ingest",
+    "t": "app_orders.py",
+    "s": "parses events into rows",
+    "at": [
+     1,
+     1
+    ],
+    "modes": [
+     "app"
+    ],
+    "kind": "Python",
+    "d": "Parses each event; bad lines are skipped.",
+    "code": [
+     {
+      "f": "ingest/app_orders.py",
+      "a": 1,
+      "b": 24,
+      "title": "App ingest"
+     }
+    ]
+   },
+   {
+    "id": "wh",
+    "t": "build_orders.sql",
+    "s": "union, dedup, convert to USD",
+    "at": [
+     0,
+     2
+    ],
+    "span": true,
+    "modes": [
+     "web",
+     "app"
+    ],
+    "kind": "Warehouse",
+    "d": "Both channels meet here. Each order keeps its latest version, then joins the daily FX table.",
+    "layout": "flow",
+    "cols": [
+     "Step"
+    ],
+    "rows": [
+     "1",
+     "2"
+    ],
+    "edges": [
+     {
+      "a": "wh-dedup",
+      "b": "wh-fx",
+      "l": "one row per order"
+     }
+    ],
+    "kids": [
+     {
+      "id": "wh-dedup",
+      "t": "Union + dedup",
+      "s": "latest version per order_id",
+      "at": [
+       0,
+       0
+      ],
+      "kind": "SQL",
+      "code": [
+       {
+        "f": "warehouse/build_orders.sql",
+        "a": 1,
+        "b": 10,
+        "title": "Union and dedup"
+       }
+      ]
+     },
+     {
+      "id": "wh-fx",
+      "t": "Convert to USD",
+      "s": "INNER JOIN ref.fx_daily",
+      "at": [
+       0,
+       1
+      ],
+      "kind": "SQL",
+      "code": [
+       {
+        "f": "warehouse/build_orders.sql",
+        "a": 11,
+        "b": 20,
+        "title": "FX join"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "api",
+    "t": "Revenue API",
+    "s": "average order value per store",
+    "at": [
+     0,
+     3
+    ],
+    "span": true,
+    "modes": [
+     "web",
+     "app"
+    ],
+    "kind": "API",
+    "d": "Serves average order value per store for a date range, cached in memory.",
+    "code": [
+     {
+      "f": "api/orders_api.py",
+      "a": 1,
+      "b": 22,
+      "title": "Revenue summary"
+     }
+    ]
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "app-int",
+   "sev": "loss",
+   "node": "a-ingest",
+   "leak": "cents cut off",
+   "tags": [
+    "app"
+   ],
+   "hl": [
+    [
+     "ingest/app_orders.py",
+     11,
+     11
+    ]
+   ],
+   "t": "App order amounts lose their cents",
+   "p": "int() truncates the total, so 19.99 is stored as 19.",
+   "n": "Every app order; size in money not measured.",
+   "w": "App revenue, average order value",
+   "x": "Parse as Decimal and keep two places."
+  },
+  {
+   "id": "web-join",
+   "sev": "loss",
+   "node": "w-ingest",
+   "leak": "new stores dropped",
+   "tags": [
+    "web"
+   ],
+   "hl": [
+    [
+     "ingest/web_orders.sql",
+     10,
+     11
+    ]
+   ],
+   "t": "Orders from stores missing in dim.stores disappear",
+   "p": "The INNER JOIN drops every order whose store isn't in the dimension yet, and nothing counts them.",
+   "n": "",
+   "w": "New stores' first days of revenue",
+   "x": "LEFT JOIN, send unmatched rows to a rejects table, alert when it isn't empty."
+  },
+  {
+   "id": "web-window",
+   "sev": "risk",
+   "node": "w-ingest",
+   "leak": "late orders",
+   "tags": [
+    "web"
+   ],
+   "hl": [
+    [
+     "ingest/web_orders.sql",
+     12,
+     12
+    ]
+   ],
+   "t": "Orders that arrive late are never picked up",
+   "p": "Only orders created since yesterday are read, so anything delayed more than a day is skipped.",
+   "n": "",
+   "w": "Partner orders that sync late",
+   "x": "Select by updated_at with a watermark instead of created_at."
+  },
+  {
+   "id": "app-skip",
+   "sev": "risk",
+   "node": "a-ingest",
+   "leak": "bad events skipped",
+   "tags": [
+    "app"
+   ],
+   "hl": [
+    [
+     "ingest/app_orders.py",
+     20,
+     23
+    ]
+   ],
+   "t": "Bad events are skipped silently",
+   "p": "Any event missing a field is dropped with continue and no count.",
+   "n": "",
+   "w": "App orders with partial payloads",
+   "x": "Count skipped lines and log a sample."
+  },
+  {
+   "id": "fx-join",
+   "sev": "risk",
+   "node": "wh-fx",
+   "leak": "no FX rate → dropped",
+   "tags": [
+    "shared"
+   ],
+   "hl": [
+    [
+     "warehouse/build_orders.sql",
+     18,
+     20
+    ]
+   ],
+   "t": "Orders in a currency with no FX rate that day vanish",
+   "p": "The FX join is INNER, so a missing rate removes the order.",
+   "n": "",
+   "w": "Orders in less common currencies",
+   "x": "LEFT JOIN and fall back to the last known rate, flagged."
+  },
+  {
+   "id": "avg-avg",
+   "sev": "risk",
+   "node": "api",
+   "leak": "",
+   "tags": [
+    "shared"
+   ],
+   "hl": [
+    [
+     "api/orders_api.py",
+     11,
+     12
+    ]
+   ],
+   "t": "The API averages daily averages",
+   "p": "Busy and quiet days count the same, so the average order value is skewed.",
+   "n": "",
+   "w": "Average order value on every dashboard",
+   "x": "Sum amounts and orders over the range, then divide once."
+  },
+  {
+   "id": "cache-key",
+   "sev": "risk",
+   "node": "api",
+   "leak": "",
+   "tags": [
+    "shared"
+   ],
+   "hl": [
+    [
+     "api/orders_api.py",
+     4,
+     6
+    ]
+   ],
+   "t": "The cache never expires",
+   "p": "lru_cache has no time limit, so a store's numbers stay stale until the process restarts.",
+   "n": "",
+   "w": "Today's revenue",
+   "x": "Use a TTL cache keyed by store and range."
+  },
+  {
+   "id": "dedup-good",
+   "sev": "good",
+   "node": "wh-dedup",
+   "leak": "",
+   "tags": [
+    "shared"
+   ],
+   "hl": [
+    [
+     "warehouse/build_orders.sql",
+     9,
+     9
+    ]
+   ],
+   "t": "Dedup keeps the latest version of each order",
+   "p": "Edits and refunds replace earlier rows instead of doubling them.",
+   "n": "",
+   "w": "",
+   "x": "Keep this pattern for new channels."
+  }
+ ],
+ "coverage": [
+  [
+   "On the map and read line by line",
+   "deep",
+   [
+    "ingest/web_orders.sql",
+    "ingest/app_orders.py",
+    "warehouse/build_orders.sql",
+    "api/orders_api.py"
+   ]
+  ],
+  [
+   "Not looked at",
+   "none",
+   [
+    "The real database and its row counts",
+    "Run history of the jobs"
+   ]
+  ]
+ ]
+}
