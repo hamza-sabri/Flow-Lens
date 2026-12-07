@@ -179,13 +179,20 @@ def main():
         warnings.append("no kpis: the Quick insights chapter needs at least one card with the biggest business impact")
     if not meta.get("headline"):
         warnings.append("no headline: state the main finding in one sentence")
-    for i, k in enumerate(meta.get("kpis", [])[:5], 1):
+    cards = meta.get("kpis", [])[:5]
+    for i, k in enumerate(cards, 1):
         if not k.get("t"):
-            warnings.append(f"kpi {i}: no t; give each card a title of 2-4 words that names the insight")
-        elif len(str(k["t"]).split()) > 5:
-            warnings.append(f"kpi {i}: title has {len(str(k['t']).split())} words; keep it to 2-4")
+            warnings.append(f"kpi {i}: no t; write the card's takeaway as a plain sentence of 3-8 words with a verb")
+        else:
+            words = len(str(k["t"]).split())
+            if words < 3:
+                warnings.append(f"kpi {i}: title '{k['t']}' reads like a label; write the takeaway as a plain sentence of 3-8 words with a verb")
+            elif words > 8:
+                warnings.append(f"kpi {i}: title has {words} words; keep the takeaway to 8 words or fewer")
         if len(str(k.get("l", ""))) > 80:
             warnings.append(f"kpi {i}: l is {len(str(k['l']))} characters; keep it to one short line and move detail to the finding")
+    if len(cards) >= 3 and all(str(k.get("v", "")).strip().endswith("%") for k in cards):
+        warnings.append("every card's number is a percentage; give each card the unit that makes its point (hours, calls, rows, '2 in 3 calls')")
     if len(meta.get("kpis", [])) > 5:
         warnings.append(f"{len(meta['kpis'])} kpis: only the first 5 are shown, so put the biggest business impact first")
     for c in spec.get("coverage", []):

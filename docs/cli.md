@@ -64,6 +64,8 @@ It exits with code 1 on any error, or on any warning with `--strict`.
 | `tag X is not a lane id, a facet option or 'shared'` | The findings list's lane filter won't pick the finding up as expected. |
 | `empty t / p / x` | A confirmed or risk finding is missing its title, problem or fix. |
 | `no title (t)` | A block has no title. |
+| `kpi N: title ... reads like a label` / `title has N words` | Write the card's takeaway as a plain sentence of 3-8 words with a verb. |
+| `every card's number is a percentage` | Give each card the unit that makes its point: hours, calls, rows, "2 in 3 calls". |
 | `N kpis: only the first 5 are shown` | Put the biggest business impact first. |
 | `no kpis` / `no headline` | Quick insights would be empty; the standard needs the main finding at the top. |
 | `N action(s) have no owner` | Set `owner` on each listed finding so readers know who acts, or ask the person. |

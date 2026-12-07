@@ -32,7 +32,7 @@ Every page made with this skill follows these rules. They exist so that engineer
    6. Method & notes: assumptions, where the numbers came from, how to read the page.
 
    A chapter with nothing in it is left out and the others renumber. Never rename, reorder or add chapters.
-2. **Insights first.** The headline states the main finding, not the topic. The cards are ranked by business impact.
+2. **Insights first, in plain words.** The headline states the main finding, not the topic. The cards are ranked by business impact, and each one states its takeaway as a sentence a newcomer understands in seconds.
 3. **Actions come from findings.** Every `loss` or `risk` finding with a fix becomes an action. Give each one an `owner` and an `effort` (XS, S, M, L, XL). Readers tick actions off as they finish them.
 4. **One renderer.** Never hand-build the page or add your own CSS or scripts. Everything goes through the spec and `assets/template.html`, so every page looks the same in light, dark and on a phone.
 5. **Plain words.** Short sentences, numbers with their date and source, no hype.
@@ -133,7 +133,13 @@ Rules:
 - Don't sugar-coat, and don't inflate. A `risk` stays a risk until someone measures it. Never call one "not blocking" without a number.
 - Take numbers from existing measurements, logs or reports, and cite them. If you'd have to run an expensive query to get one, ask first. Otherwise leave the number empty and say so in the notes.
 - Record what works well too (`good`), so the team knows what to expand.
-- Pick the top cards (`kpis`, at most 5) by business impact, not by how well each one is measured. Give each a title of 2-4 words that names the insight (`t`), the number (`v`) and one short line (`l`). A loss the business cares about most goes first, even if it is only an estimate, labelled as one. Ask the person which loss hurts the business most if the code and docs don't say.
+- Pick the top cards (`kpis`, at most 5) by business impact, not by how well each one is measured. A loss the business cares about most goes first, even if it is only an estimate, labelled as one. Ask the person which loss hurts the business most if the code and docs don't say.
+- Write each card so a reader who doesn't know the system gets it in a few seconds:
+  - `t` is the takeaway as a short plain sentence of 3-8 words, with a verb: "The cache forgets after 24 hours", "A top customer mostly gets nothing". Never a label such as "Slow tail" or "Repeat-lane misses".
+  - `v` is the number in the unit that makes the point: hours, calls, rows, "2 in 3 calls". Don't make every card a percentage; cards that share one unit read as a blur.
+  - `l` says what the number means in everyday words, with the count behind it: "Only 2% of calls, but they used 77% of all server time".
+  - Use the reader's words, not the code's or the team's jargon: "server time", not "backend time"; "the cache forgets", not "TTL expiry".
+  - Read the cards out loud. If one needs explaining, rewrite it.
 - Open each cited range and read the highlighted lines before you rely on them. The build prints the first line of every highlight so you can check it.
 
 ### 5. Write the spec

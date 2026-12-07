@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Insight cards are written for a newcomer: the title is the takeaway as a plain sentence of 3-8 words, the number uses the unit that makes the point, and the line says what it means in everyday words. The build warns on label-like titles, titles over 8 words, and cards that are all percentages.
+
 ## 0.2.0
 
 - Sidebar footer removed (source line and theme switch); the page follows the system light or dark setting.
