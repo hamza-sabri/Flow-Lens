@@ -1,23 +1,43 @@
 ---
 name: flow-lens
-description: Map a data or code pipeline end to end as an interactive zoomable lens page with animated flows, data-loss leaks, findings tied to exact code lines, a ledger and coverage. Use for "analyse this flow", "visualize this pipeline", "where do we lose data", "map this from source to API".
+description: Map a data or code pipeline end to end as an interactive zoomable lens page, or write up any code analysis, as one standard report with sidebar chapters (insights, actions, optional flow map with animated flows and leaks, findings on exact code lines, coverage). Use for "analyse this flow", "visualize this pipeline", "where do we lose data", "audit this code", "write up this investigation".
 ---
 
 # Flow Lens
 
-Builds one HTML page that works like a zoom lens over a pipeline:
+Builds one HTML page in a fixed, standard layout, so every report made with this skill reads the same way, whoever made it. A sidebar splits the page into numbered chapters, the most important thing sits at the top, and what to do comes second.
+
+When the person wants a flow map, the page also works like a zoom lens over the pipeline:
 
 - the whole landscape first, as stages left to right with one lane per mode
 - click a block to zoom in, and keep zooming until you reach the query or function behind it
 - data visibly moves along every wire, labelled with volumes
 - leaks drip off the wires where rows are dropped or numbers bend
 - each finding is pinned to highlighted code lines, with its number, impact and fix
-- a ledger of every finding, worst first
+- every finding listed worst first, with actions to tick off
 - a coverage section that says honestly what the map does not reach
 
 The renderer and build script are in this skill. Your job is the audit and the spec.
 
-Readers can filter by lane, fit the map to the screen, open it full screen (chart only), drag to pan, open a details drawer, and link straight to any block with `#block-id`.
+## The page standard
+
+Every page made with this skill follows these rules. They exist so that engineers can read each other's reports without learning a new layout each time.
+
+1. **Fixed chapters, fixed order.** The sidebar lists them, numbered:
+   1. Quick insights: the headline, up to 5 cards and the severity counts. The most important thing is always here.
+   2. Actions: what to do, worst first. Always second when there are any.
+   3. Flow map: only when the person wants one (ask, see step 1).
+   4. Findings: every finding, worst first, each tied to its code lines.
+   5. Coverage: what the analysis reached and what it didn't.
+   6. Method & notes: assumptions, where the numbers came from, how to read the page.
+
+   A chapter with nothing in it is left out and the others renumber. Never rename, reorder or add chapters.
+2. **Insights first.** The headline states the main finding, not the topic. The cards are ranked by business impact.
+3. **Actions come from findings.** Every `loss` or `risk` finding with a fix becomes an action. Give each one an `owner` and an `effort` (XS, S, M, L, XL). Readers tick actions off as they finish them.
+4. **One renderer.** Never hand-build the page or add your own CSS or scripts. Everything goes through the spec and `assets/template.html`, so every page looks the same in light, dark and on a phone.
+5. **Plain words.** Short sentences, numbers with their date and source, no hype.
+
+Readers jump between chapters from the sidebar (an icon rail on laptops that opens on hover, a menu on phones), switch light and dark, and tick actions off; ticks stay in their browser. On the map they can filter by lane, fit it to the screen, open it full screen (map only), drag to pan, open a details drawer, and link straight to any block with `#block-id`.
 
 ## Requirements
 
@@ -38,7 +58,8 @@ python3 <skill>/scripts/build_lens.py --spec <skill>/examples/demo-spec.json --s
 - `references/spec-schema.md`: every spec field. Read it before writing the spec.
 - `references/clarify.md`: the bank of clarifying questions about the business, the codebase, what "correct" means, expected numbers, limits and audience.
 - `examples/minimal-spec.json`: the smallest useful spec (one lane, three blocks). Start from it.
-- `examples/demo-spec.json` with `examples/demo-src/`: a full demo with two lanes, a bubbles source group, shared blocks, red and amber leaks, findings on code lines, notes and coverage.
+- `examples/demo-spec.json` with `examples/demo-src/`: a full demo with two lanes, a bubbles source group, shared blocks, red and amber leaks, findings on code lines, actions with owners, notes and coverage.
+- `examples/report-spec.json`: the same standard page without a flow map, for a code review or investigation.
 
 ## Workflow
 
@@ -48,7 +69,12 @@ Set up a task list with these steps. Tell the person which reading you took if a
 
 Spend a few minutes on the code before asking anything. Read the README, the entry points, the schedulers or DAGs, the main tables or topics, and the API routes. Questions asked after that are specific ("`orders_v2` and `orders_clean` both feed the report. Which one do customers see?"), and they don't waste the person's time on things the code already answers.
 
-Then ask one round of clarifying questions, using `AskUserQuestion` when it's available (up to 4 questions, each with 2–4 concrete options taken from what you saw). Pick the questions whose answers would change the map or the verdict most. `references/clarify.md` is the question bank, covering:
+Then ask one round of clarifying questions. One of them is always whether the person wants a flow map, unless they already said so:
+
+- **Yes**: the page gets the Flow map chapter with the zoomable map, animated wires and leaks. Suggest yes for pipelines, data flows and anything that moves from a source to an output.
+- **No**: the page has the same chapters without the map. Findings show their code inline. Suggest no for a code review, a single service, or a question that has no flow.
+
+Ask it in the same round as the others, using `AskUserQuestion` when it's available (up to 4 questions, each with 2–4 concrete options taken from what you saw). Pick the questions whose answers would change the map or the verdict most. `references/clarify.md` is the question bank, covering:
 
 - the codebase
 - the business and market
@@ -61,7 +87,7 @@ Rules:
 
 - Never ask what the code, the docs or an earlier answer already tells you.
 - Ask a second round only when a finding depends on it, for example "Is dropping refunds here intended, or a bug?" Ask it at that point, not up front.
-- If the person isn't there to answer, take the most likely reading, carry on, and list every assumption in a `notes` box called "Assumptions to confirm".
+- If the person isn't there to answer, take the most likely reading (a map for pipelines, no map otherwise), carry on, and list every assumption in a `notes` box called "Assumptions to confirm".
 - Write the answers into the spec: domain terms into block subtitles and descriptions, expected numbers into findings as the thing to compare against, and the audience into the headline and lede.
 
 By the end of this step, these must be settled:
@@ -70,6 +96,8 @@ By the end of this step, these must be settled:
 - the lanes (modes, products, regions, customer tiers)
 - start and end points: the earliest source you can see down to what customers or users get
 - which branch actually runs in production, pinned to the exact commit you read (branch, short sha, date). Old default branches are often stale, so check which one is deployed.
+- whether the page gets a flow map
+- who owns the fixes, by team or person, if the code and docs don't say. Ask once the findings are known.
 
 ### 2. Inventory
 
@@ -98,7 +126,7 @@ Every finding needs these parts:
   - `good`: worth keeping or copying
 - a number with its date and source file, or an empty number field if it was not measured
 - who or what is affected
-- a fix written as an action
+- a fix written as an action, with an `owner` and an `effort` (XS, S, M, L, XL)
 
 Rules:
 
@@ -110,7 +138,7 @@ Rules:
 
 ### 5. Write the spec
 
-Copy the minimal example and follow `references/spec-schema.md`. Shape:
+Copy the minimal example (or `report-spec.json` for a page without a map) and follow `references/spec-schema.md`. Without a map, leave `tree` out: each finding's `hl` lines are shown with 3 lines of context around them, so cite the exact lines. With a map, the shape is:
 
 - **Root:** stages × lanes. A block every lane shares (a warehouse table, one API) gets `span: true` at its stage and is drawn across all lanes.
 - **Level 2:** the tasks, tables and steps inside a stage. Sources with very different volumes read best as `layout: "bubbles"`.
@@ -135,8 +163,10 @@ Never put secrets in the page. The build stops on lines that look like keys, tok
 python3 <skill>/scripts/check_lens.py lens.html shots <id> <id> ...
 ```
 
-Open the screenshots and check:
+The check prints the chapters each view shows. Open the screenshots and check:
 
+- the chapters are in the standard order, and the sidebar marks the one on screen
+- Quick insights says the most important thing, and Actions each have an owner
 - the root reads as one story
 - wires join the right blocks
 - no labels collide

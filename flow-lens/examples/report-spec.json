@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "title": "Orders code review (demo)",
+  "kind": "Code review · demo",
+  "source": "demo-src · made-up code",
+  "headline": "The revenue API averages averages, so busy days count the same as quiet ones",
+  "lede": "A report without a flow map: a short review of the made-up `demo-src/` code. Every finding links to the lines behind it.",
+  "kpis": [
+   {
+    "v": "every store",
+    "l": "gets a wrong average order value when daily volumes differ",
+    "loss": true
+   },
+   {
+    "v": "every app order",
+    "l": "loses its cents in `int()` before the warehouse",
+    "loss": true
+   },
+   {
+    "v": "2 risks",
+    "l": "can bend numbers depending on what arrives; not sized"
+   }
+  ],
+  "coverageLede": "Demo only: this review read every file in `demo-src/` and ran nothing.",
+  "notes": [
+   {
+    "h": "Assumptions to confirm",
+    "items": [
+     "Average order value should weight each order equally.",
+     "Amounts arrive in cents from the app."
+    ]
+   },
+   {
+    "h": "How this was done",
+    "items": [
+     "Read the four files in `demo-src/`; no data was queried.",
+     "Risks have no number until someone measures them."
+    ]
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "avg-avg",
+   "sev": "loss",
+   "leak": "wrong average",
+   "tags": [],
+   "hl": [
+    [
+     "api/orders_api.py",
+     11,
+     12
+    ]
+   ],
+   "t": "Average order value is an average of daily averages",
+   "p": "Each day's average counts the same, whatever the number of orders that day.",
+   "n": "",
+   "w": "Store dashboards",
+   "x": "Sum amounts and orders over the range, then divide once.",
+   "owner": "API team",
+   "effort": "S"
+  },
+  {
+   "id": "app-int",
+   "sev": "loss",
+   "leak": "cents cut off",
+   "tags": [],
+   "hl": [
+    [
+     "ingest/app_orders.py",
+     11,
+     11
+    ]
+   ],
+   "t": "App amounts lose their cents",
+   "p": "int() drops everything after the decimal point.",
+   "n": "",
+   "w": "Every app order",
+   "x": "Parse as Decimal and keep two places.",
+   "owner": "App team",
+   "effort": "S"
+  },
+  {
+   "id": "cache-key",
+   "sev": "risk",
+   "leak": "",
+   "tags": [],
+   "hl": [
+    [
+     "api/orders_api.py",
+     4,
+     4
+    ]
+   ],
+   "t": "The cache never expires",
+   "p": "lru_cache keeps old answers until the process restarts.",
+   "n": "",
+   "w": "Anyone reading today's numbers",
+   "x": "Use a TTL cache keyed by store and range.",
+   "owner": "API team",
+   "effort": "XS"
+  },
+  {
+   "id": "dedup-good",
+   "sev": "good",
+   "leak": "",
+   "tags": [],
+   "hl": [
+    [
+     "warehouse/build_orders.sql",
+     9,
+     9
+    ]
+   ],
+   "t": "Dedup keeps the latest version of each order",
+   "p": "Edits replace earlier rows instead of doubling them.",
+   "n": "",
+   "w": "",
+   "x": "Keep this pattern for new channels."
+  }
+ ],
+ "coverage": [
+  [
+   "Read line by line",
+   "deep",
+   [
+    "api/orders_api.py",
+    "ingest/app_orders.py",
+    "warehouse/build_orders.sql"
+   ]
+  ],
+  [
+   "Not checked",
+   "none",
+   [
+    "Production data and run history"
+   ]
+  ]
+ ]
+}

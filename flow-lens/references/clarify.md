@@ -2,6 +2,10 @@
 
 Pick at most 4 for the first round. Choose the ones whose answers would change the map or the verdict most. Make the options concrete, built from names you saw in the code, and leave room for the person's own answer. Skip anything the code, the docs or the conversation already answers.
 
+## Always ask
+
+- Do you want a flow map in the report? Suggest yes for pipelines and data flows (sources to outputs), no for a code review, a single service or a question without a flow. Skip it if the person already said.
+
 ## The business and the market
 
 - What does this data become for the business? A price a customer sees, an invoice, a report, a model input, a dashboard?
@@ -9,6 +13,7 @@ Pick at most 4 for the first round. Choose the ones whose answers would change t
 - What do the domain terms mean here? Teams often define words like "active user", "order", "session" or "customer" their own way. Ask before counting anything.
 - Which segments matter most (top markets, products, regions, customer tiers)? Loss there outranks loss elsewhere.
 - Of the problems already suspected, which one hurts the business most? It leads the top cards.
+- Who owns the fixes: which team or person for each part of the code? Ask after tracing, with the names you saw in CODEOWNERS, commit history or docs as options.
 - Are there outside rules on this data: regulation, contracts, SLAs, published methodology?
 
 ## The codebase

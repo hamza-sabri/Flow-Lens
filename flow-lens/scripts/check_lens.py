@@ -23,8 +23,19 @@ async def main(path, outdir, ids):
             await page.goto(url)
             await page.wait_for_timeout(1500)
             await page.screenshot(path=f"{outdir}/{tag}-0-root.png", full_page=mobile)
-            wide = await page.evaluate("(() => { const l = document.getElementById('lens'); return [l.clientWidth, l.scrollWidth, l.clientHeight, l.scrollHeight] })()")
-            print(tag, "root lens client/scroll width", wide[0], wide[1], "height", wide[2], wide[3])
+            if not mobile:
+                await page.evaluate("(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)) } scrollTo(0, 0) })()")
+                await page.wait_for_timeout(900)
+                await page.screenshot(path=f"{outdir}/{tag}-page.png", full_page=True)
+            info = await page.evaluate("""(() => { const l = document.getElementById('lens'), m = !document.body.classList.contains('nomap');
+                const secs = [...document.querySelectorAll('.sec:not([hidden]) .chap')].map(c => c.textContent);
+                return {map: m, lens: m ? [l.clientWidth, l.scrollWidth, l.clientHeight, l.scrollHeight] : null, secs, over: document.documentElement.scrollWidth - innerWidth} })()""")
+            print(tag, "sections:", " | ".join(info["secs"]))
+            if info["lens"]:
+                w = info["lens"]
+                print(tag, "root lens client/scroll width", w[0], w[1], "height", w[2], w[3])
+            if info["over"] > 1:
+                print(tag, f"PAGE OVERFLOW: {info['over']}px wider than the screen")
             for i, node in enumerate(ids if not mobile else ids[:1], 1):
                 await page.goto(f"{url}#{node}")
                 await page.reload()

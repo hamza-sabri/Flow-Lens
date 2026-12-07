@@ -1,0 +1,15 @@
+{
+  "name": "flow-lens-promo",
+  "version": "1.0.0",
+  "description": "60-second promo video for flow-lens, built with React and Framer Motion",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/promo.js"
+  },
+  "dependencies": {
+    "esbuild": "^0.24.2",
+    "framer-motion": "^11.18.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "private": true
+}

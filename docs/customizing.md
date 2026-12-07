@@ -1,6 +1,6 @@
 # Customizing
 
-Everything project-specific belongs in the spec. The template is shared by every lens; change it only to change how all lenses look.
+Everything project-specific belongs in the spec. The template is shared by every page; change it only to change how all pages look. The chapter order and names are part of the standard, so keep them as they are.
 
 ## Colours
 
@@ -26,9 +26,11 @@ All visible content comes from the spec:
 
 | Where on the page | Spec field |
 |---|---|
-| Browser tab, headline, lede | `meta.title`, `meta.headline`, `meta.lede` |
+| Browser tab, sidebar name, headline, lede | `meta.title`, `meta.headline`, `meta.lede` |
+| Sidebar label and source line | `meta.kind`, `meta.source` |
+| Actions | `x`, `owner`, `effort`, `act`, `prio` on findings |
 | Top cards | `meta.kpis` (up to 5) |
-| Note boxes | `meta.notes` |
+| Method & notes boxes | `meta.notes` |
 | Lanes and the lane filter | `tree.lanes` |
 | Optional second filter | `meta.facet`, and `rt` on blocks |
 | Volume unit on cards | `meta.unit`, or `vlabel` per block |
@@ -41,3 +43,4 @@ Backticks in the lede, card labels and notes become inline code.
 
 - Keep the `/*DATA*/null` placeholder: the build replaces it with the spec.
 - Keep block ids stable once a lens is shared: `#block-id` links depend on them.
+- Keep the chapters, their order and their names: readers rely on every page having the same layout.

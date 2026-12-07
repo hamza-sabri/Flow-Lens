@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0
+
+- Page standard: every page has the same numbered chapters in a fixed order, shown in a sidebar: Quick insights, Actions, Flow map, Findings, Coverage, Method & notes. Empty chapters are left out and the rest renumber.
+- Sidebar: chapter list with counts and a sliding marker for the chapter on screen, light/dark/auto switch; an icon rail that opens on hover on laptops, a menu on phones.
+- Actions chapter: built from findings with a fix, worst first, with `owner`, `effort`, impact and a checkbox kept in the reader's browser. New finding fields `owner`, `effort`, `act`, `prio`.
+- Flow map is optional: leave `tree` out for a report without a map; findings then show their code inline. New example `report-spec.json`.
+- Quick insights shows severity counts that jump to the findings.
+- Skill always asks whether a flow map is wanted, and who owns the fixes.
+- Build warns on actions without an owner, unknown effort sizes, and a missing headline or cards. New `meta.kind` and `meta.source`.
+- Check script prints the chapters, reports page overflow and saves a full-page shot.
+
 ## 0.1.0
 
 First public version.

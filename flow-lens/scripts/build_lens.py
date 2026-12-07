@@ -6,7 +6,15 @@ import sys
 
 SEVS = ("loss", "risk", "fixed", "good")
 COVER = ("deep", "mapped", "gap", "other", "dead", "none")
+EFFORTS = ("XS", "S", "M", "L", "XL")
+CONTEXT = 3
 SECRET = re.compile(r"(AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|xox[abpr]-[0-9A-Za-z-]{10,}|gh[pousr]_[0-9A-Za-z]{30,}|sk-[0-9A-Za-z_-]{20,}|(?i:(password|passwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token)\s*[:=]\s*['\"][^'\"\s]{6,}['\"])|(?i:(postgres|postgresql|mysql|mongodb(\+srv)?|redis)://[^\s'\"]+:[^\s'\"@]+@))")
+
+
+def is_action(f):
+    if f.get("act") is True:
+        return True
+    return f.get("act") is not False and f.get("sev") in ("loss", "risk") and bool(f.get("x")) and f.get("x") != "—"
 
 
 def main():
@@ -23,13 +31,14 @@ def main():
     except json.JSONDecodeError as e:
         sys.exit(f"ERROR spec is not valid JSON: {e}")
     tree, findings = spec.get("tree"), spec.get("findings", [])
-    if not isinstance(tree, dict) or tree.get("id") != "root":
-        sys.exit('ERROR spec.tree must be an object with "id": "root"')
+    has_map = tree is not None
+    if has_map and (not isinstance(tree, dict) or tree.get("id") != "root"):
+        sys.exit('ERROR spec.tree must be an object with "id": "root", or left out for a report without a flow map')
     meta = spec.setdefault("meta", {})
     path_map = meta.get("pathMap", [])
     src_root = os.path.realpath(args.src)
     cache, ids, errors, warnings = {}, {}, [], []
-    lanes = [l.get("id") for l in tree.get("lanes", [])]
+    lanes = [l.get("id") for l in (tree or {}).get("lanes", [])]
     facet_ids = {o[0] for o in (meta.get("facet") or {}).get("options", [])}
 
     def lines(f):
@@ -98,14 +107,15 @@ def main():
         for k in kids:
             walk(k, n)
 
-    walk(tree, None)
+    if has_map:
+        walk(tree, None)
     for n in ids.values():
         for port in ("inp", "out"):
             v = n.get(port)
             if v and v not in ids:
                 errors.append(f"{n['id']}: {port} points at unknown block {v}")
 
-    fids = set()
+    fids, no_owner = set(), []
     for f in findings:
         fid = f.get("id")
         if not fid:
@@ -122,9 +132,11 @@ def main():
         for tag in f.get("tags", []):
             if tag != "shared" and lanes and tag not in lanes and tag not in facet_ids:
                 warnings.append(f"{fid}: tag {tag} is not a lane id, a facet option or 'shared'")
-        if f.get("node") not in ids:
+        if has_map and f.get("node") not in ids:
             errors.append(f"{fid}: unknown node {f.get('node')}")
             continue
+        if not has_map and not f.get("hl"):
+            warnings.append(f"{fid}: no hl; without a flow map the finding's code is shown from hl, so cite the lines")
         hl = []
         for h in f.get("hl", []):
             h = {"f": h[0], "a": h[1], "b": h[2]} if isinstance(h, list) else h
@@ -133,16 +145,40 @@ def main():
                 errors.append(f"{fid}: highlight {h['f']}:{h['a']}-{h['b']} is outside the file ({len(L)} lines)")
             elif L:
                 print(f'{fid:22} {h["f"].split("/")[-1]}:{h["a"]}  {L[h["a"] - 1].strip()[:90]}')
-            shown = any(b.get("f") == h["f"] and b.get("a", 0) <= h["a"] <= b.get("b", 0) for b in ids[f["node"]].get("code", []))
-            if not shown:
-                warnings.append(f"{fid}: highlight {h['f']}:{h['a']} is outside the code shown on {f['node']}")
+            if has_map:
+                shown = any(b.get("f") == h["f"] and b.get("a", 0) <= h["a"] <= b.get("b", 0) for b in ids[f["node"]].get("code", []))
+                if not shown:
+                    warnings.append(f"{fid}: highlight {h['f']}:{h['a']} is outside the code shown on {f['node']}")
             hl.append(h)
         f["hl"] = hl
+        if not has_map:
+            ctx = []
+            for h in hl:
+                L = lines(h["f"])
+                if not L or not (1 <= h["a"] <= h["b"] <= len(L)):
+                    continue
+                a, b = max(1, h["a"] - CONTEXT), min(len(L), h["b"] + CONTEXT)
+                for i, line in enumerate(L[a - 1:b], a):
+                    if SECRET.search(line):
+                        errors.append(f"{fid}: possible secret at {h['f']}:{i}; cut that line out of the cited range")
+                ctx.append({"f": h["f"], "a": a, "b": b, "src": L[a - 1:b], "path": display(h["f"])})
+            f["ctx"] = ctx
+        if is_action(f):
+            if not f.get("owner"):
+                no_owner.append(fid)
+            if f.get("effort") and str(f["effort"]) not in EFFORTS:
+                warnings.append(f"{fid}: effort {f['effort']} is not one of {'|'.join(EFFORTS)}")
     for n in ids.values():
         for e in n.get("edges", []):
             for lk in e.get("leak", []):
                 if lk not in fids:
                     errors.append(f"{n['id']}: edge leak {lk} is not a finding id")
+    if no_owner:
+        warnings.append(f"{len(no_owner)} action(s) have no owner ({', '.join(no_owner)}); set owner so readers know who acts, or ask the person")
+    if not meta.get("kpis"):
+        warnings.append("no kpis: the Quick insights chapter needs at least one card with the biggest business impact")
+    if not meta.get("headline"):
+        warnings.append("no headline: state the main finding in one sentence")
     if len(meta.get("kpis", [])) > 5:
         warnings.append(f"{len(meta['kpis'])} kpis: only the first 5 are shown, so put the biggest business impact first")
     for c in spec.get("coverage", []):
@@ -155,14 +191,16 @@ def main():
         print("ERROR", e)
     if errors or (args.strict and warnings):
         sys.exit(1)
-    data = json.dumps({"meta": meta, "tree": tree, "findings": findings, "coverage": spec.get("coverage", [])}, ensure_ascii=False)
+    data = json.dumps({"meta": meta, "tree": tree if has_map else None, "findings": findings, "coverage": spec.get("coverage", [])}, ensure_ascii=False)
     html = open(args.template, encoding="utf-8").read()
     if "/*DATA*/null" not in html:
         sys.exit("ERROR the template has no /*DATA*/null placeholder")
     html = html.replace("/*DATA*/null", data.replace("</", "<\\/"))
     open(args.out, "w", encoding="utf-8").write(html)
     counts = {s: sum(1 for f in findings if f.get("sev") == s) for s in SEVS}
-    print(f"OK {args.out} {len(html):,} bytes, {len(ids)} blocks, {len(findings)} findings "
+    acts = sum(1 for f in findings if is_action(f))
+    shape = f"{len(ids)} blocks" if has_map else "no flow map"
+    print(f"OK {args.out} {len(html):,} bytes, {shape}, {acts} action{'' if acts == 1 else 's'}, {len(findings)} findings "
           f"({counts['loss']} confirmed, {counts['risk']} risk, {counts['fixed']} fixed, {counts['good']} good), {len(warnings)} warnings")
 
 

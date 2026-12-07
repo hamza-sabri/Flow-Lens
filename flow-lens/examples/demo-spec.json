@@ -1,6 +1,8 @@
 {
  "meta": {
   "title": "Orders Lens (demo)",
+  "kind": "Pipeline audit · demo",
+  "source": "demo-src · made-up code",
   "headline": "Orders lose cents, stores and currencies on the way to the revenue API, and nobody counts them",
   "lede": "A made-up two-channel orders pipeline, read from the files in `demo-src/`. Click any block to zoom in, and keep going until you reach the code.",
   "kpis": [
@@ -314,7 +316,9 @@
    "p": "int() truncates the total, so 19.99 is stored as 19.",
    "n": "Every app order; size in money not measured.",
    "w": "App revenue, average order value",
-   "x": "Parse as Decimal and keep two places."
+   "x": "Parse as Decimal and keep two places.",
+   "owner": "App team",
+   "effort": "S"
   },
   {
    "id": "web-join",
@@ -335,7 +339,9 @@
    "p": "The INNER JOIN drops every order whose store isn't in the dimension yet, and nothing counts them.",
    "n": "",
    "w": "New stores' first days of revenue",
-   "x": "LEFT JOIN, send unmatched rows to a rejects table, alert when it isn't empty."
+   "x": "LEFT JOIN, send unmatched rows to a rejects table, alert when it isn't empty.",
+   "owner": "Data platform",
+   "effort": "M"
   },
   {
    "id": "web-window",
@@ -356,7 +362,9 @@
    "p": "Only orders created since yesterday are read, so anything delayed more than a day is skipped.",
    "n": "",
    "w": "Partner orders that sync late",
-   "x": "Select by updated_at with a watermark instead of created_at."
+   "x": "Select by updated_at with a watermark instead of created_at.",
+   "owner": "Data platform",
+   "effort": "M"
   },
   {
    "id": "app-skip",
@@ -377,7 +385,9 @@
    "p": "Any event missing a field is dropped with continue and no count.",
    "n": "",
    "w": "App orders with partial payloads",
-   "x": "Count skipped lines and log a sample."
+   "x": "Count skipped lines and log a sample.",
+   "owner": "App team",
+   "effort": "S"
   },
   {
    "id": "fx-join",
@@ -398,7 +408,9 @@
    "p": "The FX join is INNER, so a missing rate removes the order.",
    "n": "",
    "w": "Orders in less common currencies",
-   "x": "LEFT JOIN and fall back to the last known rate, flagged."
+   "x": "LEFT JOIN and fall back to the last known rate, flagged.",
+   "owner": "Data platform",
+   "effort": "S"
   },
   {
    "id": "avg-avg",
@@ -419,7 +431,9 @@
    "p": "Busy and quiet days count the same, so the average order value is skewed.",
    "n": "",
    "w": "Average order value on every dashboard",
-   "x": "Sum amounts and orders over the range, then divide once."
+   "x": "Sum amounts and orders over the range, then divide once.",
+   "owner": "API team",
+   "effort": "S"
   },
   {
    "id": "cache-key",
@@ -440,7 +454,9 @@
    "p": "lru_cache has no time limit, so a store's numbers stay stale until the process restarts.",
    "n": "",
    "w": "Today's revenue",
-   "x": "Use a TTL cache keyed by store and range."
+   "x": "Use a TTL cache keyed by store and range.",
+   "owner": "API team",
+   "effort": "XS"
   },
   {
    "id": "dedup-good",

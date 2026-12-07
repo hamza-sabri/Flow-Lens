@@ -2,15 +2,32 @@
 
 One JSON file: `{"meta": {...}, "tree": {...}, "findings": [...], "coverage": [...]}`. `scripts/build_lens.py` reads it, pulls the cited code lines from `--src`, checks every reference and writes one self-contained HTML page. `examples/minimal-spec.json` is a working three-block example.
 
+Leave `tree` out for a page without a flow map (`examples/report-spec.json`). The page then has the same chapters minus the map, and each finding's `hl` lines are shown inline with 3 lines of context.
+
+## How the spec fills the chapters
+
+| Chapter | Comes from |
+|---|---|
+| 01 Quick insights | `meta.headline`, `meta.lede`, `meta.kpis`, plus severity counts worked out from `findings` |
+| 02 Actions | every finding with `sev` `loss` or `risk` and a fix in `x`, unless it has `act: false`; any other finding with `act: true` |
+| 03 Flow map | `tree`; left out when there is no `tree` |
+| 04 Findings | `findings` |
+| 05 Coverage | `coverage` and `meta.coverageLede` |
+| 06 Method & notes | `meta.notes` |
+
+Chapters with nothing in them are left out and the rest renumber.
+
 ## meta
 
 | Field | Meaning |
 |---|---|
-| `title` | Browser tab title. |
+| `title` | Browser tab title and the name at the top of the sidebar. |
+| `kind` | Small label under the name in the sidebar, e.g. `"Pipeline audit"`, `"Code review"`, `"Incident write-up"`. |
+| `source` | Short line at the bottom of the sidebar saying what was read, e.g. `"main · a1b2c3d · 3 Mar"`. |
 | `headline` | One sentence that states the main finding, not the topic. "Orders lose 3% between checkout and the warehouse" beats "Orders pipeline overview". |
 | `lede` | 1–3 sentences: scope, the code version it was read from (branch + short sha + date), how to use the page. Backticks become `code`. |
 | `kpis` | Up to 5 cards at the top, `{"v": "12,400 rows", "l": "lost in joins on 3 Mar (2.0%)", "loss": true}`. Order them by business impact, biggest first: the first card is drawn full width when the count is odd. A business-critical loss that hasn't been measured still belongs here, with an honest estimate and its source ("~50%, team lead's estimate, not measured yet"). Each needs a number and a date or source. `loss: true` colours it red. |
-| `notes` | Bottom boxes, `[{"h": "Read this before acting", "items": ["..."]}]`. Use one for where the numbers came from and what is not measured. |
+| `notes` | The Method & notes chapter, `[{"h": "Read this before acting", "items": ["..."]}]`. Use one box for where the numbers came from and what is not measured, and one called "Assumptions to confirm" when you had to guess. |
 | `facet` | Optional second filter that dims blocks, e.g. `{"name": "Channel", "allLabel": "Web + app", "options": [["web", "Web"], ["app", "App"]]}`. Blocks opt in with `rt: ["web"]`. Omit to hide the control. |
 | `unit` | Volume label on cards, default `rows/day`. |
 | `pathMap` | `[["etl/", "data-pipelines/"]]` rewrites the short source paths into the path shown above each code block. |
@@ -69,7 +86,7 @@ Both ends must be kids of the same block. `l` is the label on the wire: a volume
 | Field | Meaning |
 |---|---|
 | `sev` | `loss` = certain loss or wrong number. `risk` = can lose or bend data depending on input, not sized. `fixed` = fixed, keep watching. `good` = works well, worth copying elsewhere. |
-| `node` | The block whose code shows the problem. |
+| `node` | The block whose code shows the problem. Not used without a `tree`. |
 | `hl` | Lines to highlight. They must fall inside that block's `code` ranges, or the build warns. |
 | `leak` | Short chip text for wires (≤ 20 chars). Use the measured number when there is one. |
 | `tags` | Lane ids, plus `"shared"` for findings that apply to every lane. They drive the ledger's lane filter. |
@@ -77,7 +94,11 @@ Both ends must be kids of the same block. `l` is the label on the wire: a volume
 | `p` | The problem in plain words. |
 | `n` | The number and where it came from, with a date. Empty when not measured. |
 | `w` | Who or what is affected. |
-| `x` | The fix, as an action. |
+| `x` | The fix, as an action. It becomes the action's title in the Actions chapter. |
+| `owner` | Team or person who should do the fix. Shown on the action; the build warns when an action has none. |
+| `effort` | `XS`, `S`, `M`, `L` or `XL`. |
+| `act` | `false` keeps a `loss`/`risk` finding out of Actions; `true` puts any other finding in (e.g. a `good` one worth copying elsewhere). |
+| `prio` | Optional number to order actions by hand (lower comes first). Without it, actions follow severity and then the order of `findings`. |
 
 ## coverage
 

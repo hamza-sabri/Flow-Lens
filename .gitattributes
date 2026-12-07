@@ -1,0 +1,4 @@
+*.md linguist-detectable=true
+flow-lens/examples/** linguist-documentation
+docs/** linguist-documentation
+promo/** linguist-documentation

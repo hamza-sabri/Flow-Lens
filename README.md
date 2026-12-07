@@ -8,14 +8,23 @@ Point Claude at a codebase and ask something like *"where do we lose data in thi
 
 *The demo lens: data flows along every wire, a click zooms into a step and down to the exact code with its finding, Back zooms out, and the lane filter keeps one lane on screen.*
 
+[![One-minute promo: from the prompt in Claude to the lens, zooming down to the code](promo/brag-output/brag.jpg)](promo/brag-output/brag.mp4)
+
+*One-minute promo video, built with React and Framer Motion. Source in [promo/](promo/).*
+
 ## What you get
 
+- **One standard layout.** Every report has the same numbered chapters in a sidebar: Quick insights, Actions, Flow map, Findings, Coverage, Method & notes. The main finding is always at the top and what to do is always second, so anyone can read anyone's report.
+- **Actions you can tick off.** Each fix comes with an owner, an effort size and its impact, worst first.
+- **A flow map when you want one.** Claude asks. Say no for a code review or an incident write-up and you get the same chapters without the map.
 - **The whole landscape first.** Stages run left to right, with one lane per mode, product or region, and data visibly flowing along every wire.
 - **Zoom until you hit the code.** Click any block to go one level deeper: tasks, then steps, then the query or function itself.
 - **Leaks where they happen.** Red marks show confirmed losses and amber marks show unsized risks, right on the wire that loses the rows.
 - **Findings tied to lines.** Each finding highlights its code lines and states the problem, the number (when measured), who it affects and the fix.
-- **A ledger and honest coverage.** Every finding is listed worst first, and a coverage section says what the map does *not* reach yet.
+- **Every finding and honest coverage.** Every finding is listed worst first, and a coverage section says what the analysis does *not* reach yet.
 - **Built for reading together.** Lane filter, fit to screen, full screen, light and dark mode, and a link to any block with `#block-id`.
+
+![The standard page: numbered chapters in the sidebar, the main finding at the top, actions second](docs/demo-page.png)
 
 ![Zoomed into one step: the code with its findings beside it](docs/demo-code.png)
 
@@ -104,6 +113,7 @@ Add `--strict` to stop on warnings too.
 | [Privacy and security](docs/privacy-and-security.md) | What a lens contains and how to share it safely |
 | [Clarifying questions](flow-lens/references/clarify.md) | The question bank Claude draws from |
 | [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) | Versions and how to contribute |
+| [Promo video](promo/README.md) | How the one-minute video is built and re-rendered |
 
 ## What's in the folder
 
