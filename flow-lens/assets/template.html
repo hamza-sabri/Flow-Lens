@@ -263,9 +263,19 @@ button.sink:hover{border-style:solid}
 .sec .reveal{opacity:0;transform:translateY(14px)}
 .sec.seen .reveal{animation:rin .6s cubic-bezier(.2,.7,.2,1) both}
 .sevsum{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sevsum button{display:inline-flex;align-items:center;gap:7px;background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 9px;min-height:34px;font-size:13px;cursor:pointer}
+.sevsum>*{display:inline-flex;align-items:center;gap:7px;background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 9px;min-height:34px;font-size:13px;color:var(--ink);transition:background .2s,border-color .2s,box-shadow .2s}
+.sevsum button{cursor:pointer}
 .sevsum button:hover{border-color:var(--c)}
-.sevsum button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sevsum button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 14%,var(--sf));border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.sevsum button:focus-visible{outline:2px solid var(--flow);outline-offset:2px}
+.sevsum>*::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.afl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--mute)}
+.afl[hidden]{display:none}
+.afl b{color:var(--c);font-weight:600}
+.afl button{background:none;border:0;padding:2px 4px;min-height:28px;font:inherit;font-weight:600;color:var(--flow);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#acts .act[hidden]{display:none}
+#acts .act.ain{animation:rin .46s cubic-bezier(.2,.7,.2,1) both}
+#acts .act.aout{animation:rout .2s ease-in both}
 .sevsum b{font-weight:600;color:var(--c)}
 .aprog{min-width:220px;display:grid;gap:6px;font-size:13px;color:var(--mute)}
 .aprog b{color:var(--ink);font-weight:600}
@@ -357,7 +367,7 @@ button.sink:hover{border-style:solid}
 <section class="sec band" id="s-actions" data-sec="actions">
   <div class="chap"></div>
   <div class="lhead reveal">
-    <div><h2>What to do, in order</h2><p class="lede" style="margin-top:6px">Each action fixes one finding, worst first. Tick an action when it is done; ticks are kept in this browser only.</p></div>
+    <div><h2>What to do, in order</h2><p class="lede" style="margin-top:6px">Each action fixes one finding, worst first. Tick an action when it is done; ticks are kept in this browser only.</p><div class="afl" id="afl" hidden></div></div>
     <div class="aprog" id="aprog"></div>
   </div>
   <ol class="acts" id="acts"></ol>
@@ -702,13 +712,25 @@ document.getElementById("sbkind").textContent=M.kind||(HAS_MAP?"Flow Lens · pip
 document.getElementById("sbsrc").innerHTML=rich(M.source||"");
 document.getElementById("ledlede").textContent="Confirmed: the code certainly loses or bends data; the size is given where it was measured. Risk: the code can lose or bend data depending on what arrives, and nobody has sized it yet."+(HAS_MAP?(LANES.length>1?" The lane filter on the map applies here too.":"")+" Show opens the step on the map.":" Code opens the lines behind each finding.");
 const cnt=s=>F.filter(f=>f.sev===s).length;
-document.getElementById("sevsum").innerHTML=ORDER.filter(cnt).map(s=>`<button type="button" data-sv="${s}" style="--c:${SEV[s].c}"><b>${cnt(s)}</b>${SEV[s].k.toLowerCase()}</button>`).join("");
-document.getElementById("sevsum").addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(!b)return;if(sevSel!==b.dataset.sv){sevSel=b.dataset.sv;[...sevf.children].forEach(x=>x.setAttribute("aria-pressed",x.dataset.sev===sevSel));rows()}go("findings")});
 const KEY="flowlens:"+(M.title||location.pathname)+":done";let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}
 const acts=F.filter(f=>f.act===true||(f.act!==false&&(f.sev==="loss"||f.sev==="risk")&&f.x&&f.x!=="—")).sort((a,b)=>((a.prio??1e9)-(b.prio??1e9))||(rank(a)-rank(b)));
 const ab=document.getElementById("acts");
 ab.innerHTML=acts.map((f,i)=>`<li class="act reveal${done[f.id]?" done":""}" style="--c:${SEV[f.sev].c};animation-delay:${Math.min(i,10)*55}ms" data-a="${esc(f.id)}"><label class="chk"><input type="checkbox" aria-label="Done: ${esc(f.x)}"${done[f.id]?" checked":""}><i><svg viewBox="0 0 14 14" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7.3 2.6 2.6L11 4.4"/></svg></i></label><div><div class="at"><span class="no">${String(i+1).padStart(2,"0")}</span>${rich(f.x)}</div><div class="af"><span class="pill" style="--c:${SEV[f.sev].c}">${SEV[f.sev].k}</span><span>Fixes: ${esc(f.t)}</span></div><div class="am">${f.owner?`<span class="tg">Owner <b>${esc(f.owner)}</b></span>`:`<span class="tg un">Owner <b>not set</b></span>`}${f.effort?`<span class="tg">Effort <b>${esc(f.effort)}</b></span>`:""}${f.leak?`<span class="tg">Impact <b>${esc(f.leak)}</b></span>`:""}${f.w?`<span class="tg">Affects <b>${esc(f.w)}</b></span>`:""}</div></div><button class="show" type="button" data-af="${esc(f.id)}">${HAS_MAP?"Show":"Code"}</button></li>`).join("");
 const prog=()=>{const n=acts.filter(f=>done[f.id]).length,left=acts.length-n;document.getElementById("aprog").innerHTML=`<div><b>${n}</b> of ${acts.length} done</div><div class="pbar"><i style="width:${acts.length?100*n/acts.length:0}%"></i></div>`;const bd=document.querySelector('[data-go-sec="actions"] .badge');if(bd){bd.textContent=left||"✓";bd.className="badge"+(left?"":" g")}const dt=document.querySelector('[data-go-sec="actions"] .dot');if(dt)dt.style.display=left?"":"none"};
+const ss=document.getElementById("sevsum"),afl=document.getElementById("afl"),hasAct=s=>acts.some(f=>f.sev===s);
+ss.innerHTML=ORDER.filter(cnt).map(s=>hasAct(s)?`<button type="button" data-sv="${s}" aria-pressed="false" aria-controls="acts" title="Show only ${SEV[s].k.toLowerCase()} actions" style="--c:${SEV[s].c}"><b>${cnt(s)}</b>${SEV[s].k.toLowerCase()}</button>`:`<span style="--c:${SEV[s].c}"><b>${cnt(s)}</b>${SEV[s].k.toLowerCase()}</span>`).join("");
+let aSel=null,agen=0;
+function aFilter(sv){aSel=aSel===sv?null:sv;const g=++agen;
+  [...ss.querySelectorAll("[data-sv]")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===aSel));
+  if(aSel){afl.style.setProperty("--c",SEV[aSel].c);afl.innerHTML=`<span>Showing <b>${SEV[aSel].k.toLowerCase()}</b> only ·</span><button type="button" data-aclear>Show all</button>`;afl.hidden=false}else{afl.hidden=true;afl.innerHTML=""}
+  const lis=[...ab.children],keep=li=>!aSel||FI[li.dataset.a].sev===aSel;
+  lis.forEach(li=>li.classList.remove("reveal"));
+  const finish=()=>{if(g!==agen)return;let n=0;lis.forEach(li=>{li.classList.remove("aout","ain");if(keep(li)){li.hidden=false;if(!reduce){li.style.animationDelay=Math.min(n++,12)*40+"ms";void li.offsetWidth;li.classList.add("ain")}}else li.hidden=true})};
+  const out=lis.filter(li=>!li.hidden&&!keep(li));
+  if(reduce||!out.length){finish()}else{out.forEach(li=>{li.classList.remove("ain");li.style.animationDelay="0ms";li.classList.add("aout")});setTimeout(finish,210)}
+  const r=document.getElementById("s-actions").getBoundingClientRect();if(r.top>innerHeight*.6||r.bottom<80)go("actions")}
+ss.addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if(b)aFilter(b.dataset.sv)});
+afl.addEventListener("click",e=>{if(e.target.closest("[data-aclear]")&&aSel)aFilter(aSel)});
 ab.addEventListener("change",e=>{const li=e.target.closest(".act");if(!li)return;const id=li.dataset.a;if(e.target.checked)done[id]=1;else delete done[id];li.classList.toggle("done",!!done[id]);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}prog()});
 ab.addEventListener("click",e=>{const b=e.target.closest("[data-af]");if(!b)return;const f=FI[b.dataset.af];if(HAS_MAP)showOnMap(f.node);else openFinding(f.id)});
 const has={insights:true,actions:acts.length>0,map:HAS_MAP,findings:F.length>0,coverage:(D.coverage||[]).length>0,notes:(M.notes||[]).length>0};

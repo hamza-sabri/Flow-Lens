@@ -6,7 +6,7 @@
 - Sidebar: chapter list with counts and a sliding marker for the chapter on screen, light/dark/auto switch; an icon rail that opens on hover on laptops, a menu on phones.
 - Actions chapter: built from findings with a fix, worst first, with `owner`, `effort`, impact and a checkbox kept in the reader's browser. New finding fields `owner`, `effort`, `act`, `prio`.
 - Flow map is optional: leave `tree` out for a report without a map; findings then show their code inline. New example `report-spec.json`.
-- Quick insights shows severity counts that jump to the findings.
+- Quick insights shows severity counts. Clicking one filters the Actions list to that severity (click again to show all); the Findings filter is left alone. Severities with no actions show as plain counts.
 - Skill always asks whether a flow map is wanted, and who owns the fixes.
 - Build warns on actions without an owner, unknown effort sizes, and a missing headline or cards. New `meta.kind` and `meta.source`.
 - Check script prints the chapters, reports page overflow and saves a full-page shot.

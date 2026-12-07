@@ -24,7 +24,7 @@ The renderer and build script are in this skill. Your job is the audit and the s
 Every page made with this skill follows these rules. They exist so that engineers can read each other's reports without learning a new layout each time.
 
 1. **Fixed chapters, fixed order.** The sidebar lists them, numbered:
-   1. Quick insights: the headline, up to 5 cards and the severity counts. The most important thing is always here.
+   1. Quick insights: the headline, up to 5 cards and the severity counts, which filter Actions. The most important thing is always here.
    2. Actions: what to do, worst first. Always second when there are any.
    3. Flow map: only when the person wants one (ask, see step 1).
    4. Findings: every finding, worst first, each tied to its code lines.
