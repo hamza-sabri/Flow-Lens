@@ -249,7 +249,7 @@ button.sink:hover{border-style:solid}
 .badge{flex:none;font:600 11.5px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--mute)}
 .badge.l{color:var(--loss);border-color:color-mix(in srgb,var(--loss) 40%,var(--line))}
 .badge.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
-.sfoot{padding:14px 6px 2px;border-top:1px solid var(--line);display:grid;gap:10px}
+.sfoot{margin-top:auto;padding:14px 6px 2px;border-top:1px solid var(--line);display:grid;gap:10px}
 .sfoot .src{font-size:12px;color:var(--mute);overflow-wrap:anywhere;padding:0 4px}
 .theme{display:flex;gap:2px;background:var(--sf2);border:1px solid var(--line);border-radius:10px;padding:3px}
 .theme button{flex:1;background:none;border:0;border-radius:7px;min-height:30px;font-size:12px;font-weight:500;color:var(--mute);cursor:pointer}
@@ -319,13 +319,15 @@ html.sb-rail .toc a,html.sb-rail .sbtog{padding-left:13px}
 html.sb-rail .toc a .dot{display:block}
 html.sb-rail .side:hover .toc a .dot,html.sb-rail .side:focus-within .toc a .dot{display:none}
 html.sb-rail .sbtog svg{transform:scaleX(-1)}
+html.sb-rail .side:not(:hover):not(:focus-within) .sfoot{display:none}
+html.sb-rail .side:not(:hover):not(:focus-within) .sbtog{margin-top:auto}
 }
-.sbtog{display:flex;align-items:center;gap:11px;width:100%;margin-top:auto;padding:9px 10px;min-height:42px;border:0;border-radius:11px;background:none;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.sbtog{display:flex;align-items:center;gap:11px;width:100%;margin-top:8px;padding:9px 10px;min-height:42px;border:0;border-radius:11px;background:none;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
 .sbtog:hover{color:var(--ink);background:var(--sf2)}
 .sbtog:focus-visible{outline:2px solid var(--flow);outline-offset:-2px}
 .sbtog svg{flex:none;width:18px;height:18px;transition:transform .28s}
 .sbtog .lbl{white-space:nowrap}
-@media (max-width:900px){.sbtog{display:none}.sfoot{margin-top:auto}}
+@media (max-width:900px){.sbtog{display:none}}
 .toc a .dot{display:none;position:absolute;left:31px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--mute);box-shadow:0 0 0 2px var(--sf)}
 .toc a .dot.l{background:var(--loss)}
 @media (max-width:900px){
@@ -355,8 +357,8 @@ html.sb-rail .sbtog svg{transform:scaleX(-1)}
   <div class="brand"><span class="logo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.6 12.6 4.4 4.4"/><path d="M5.5 9.5c1.2-2.2 2.4-2.2 3.2 0s2 2.2 3.1 0"/></svg></span><div class="bt"><b id="sbtitle"></b><span id="sbkind"></span></div></div>
   <div class="navh">Sections</div>
   <nav><ol class="toc" id="toc"><li class="tocind" id="tocind" aria-hidden="true"></li></ol></nav>
-  <button type="button" class="sbtog" id="sbtog" aria-label="Collapse sidebar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M7 3v12M12 7l-2 2 2 2"/></svg><span class="lbl">Collapse</span></button>
   <div class="sfoot"><div class="src" id="sbsrc"></div><div class="theme" role="group" aria-label="Theme" id="theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div></div>
+  <button type="button" class="sbtog" id="sbtog" aria-label="Collapse sidebar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M7 3v12M12 7l-2 2 2 2"/></svg><span class="lbl">Collapse</span></button>
 </aside>
 <div class="scrim" id="scrim"></div>
 <div class="page" id="page">
