@@ -37,7 +37,7 @@ Every page made with this skill follows these rules. They exist so that engineer
 4. **One renderer.** Never hand-build the page or add your own CSS or scripts. Everything goes through the spec and `assets/template.html`, so every page looks the same in light, dark and on a phone.
 5. **Plain words.** Short sentences, numbers with their date and source, no hype.
 
-Readers jump between chapters from the sidebar (collapsible to an icon rail that opens on hover; a menu on phones). Opening the Flow map from the sidebar collapses it and fits the map to the screen. The page follows the system light or dark setting. Readers tick actions off; ticks stay in their browser. On the map they can filter by lane, fit it to the screen, open it full screen (map only), drag to pan, open a details drawer, and link straight to any block with `#block-id`.
+Readers jump between chapters from the sidebar (collapsible to an icon rail that opens on hover; a menu on phones). Opening the Flow map from the sidebar collapses it; the map opens at full size, and Fit to screen is a button. The page follows the system light or dark setting. Readers tick actions off; ticks stay in their browser. On the map they can filter by lane, fit it to the screen, open it full screen (map only), drag to pan, open a details drawer, and link straight to any block with `#block-id`.
 
 ## Requirements
 

@@ -47,7 +47,7 @@ button{font:inherit;color:inherit}
 .grp{flex:none;display:flex;gap:2px;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:3px}
 .grp[hidden],[hidden]{display:none!important}
 body.fs{overflow:hidden}
-body.fs .sec:not(#s-map),body.fs #s-map>.chapband,body.fs .side,body.fs .mtop,body.fs .scrim,body.fs .bar,body.fs #legend,body.fs #lhead{display:none!important}
+body.fs .sec:not(#s-map),body.fs #s-map>.chapband,body.fs .side,body.fs .mtop,body.fs .scrim,body.fs .bar,body.fs #lhead{display:none!important}
 body.fs .page{margin-left:0}
 body.fs .lens{height:100vh!important}
 .fsbtn{display:inline-flex;align-items:center;gap:8px}.fsbtn svg{width:15px;height:15px}
@@ -58,8 +58,6 @@ body.fs .fsctl{display:flex}
 .grp button{background:none;border:0;border-radius:7px;padding:0 11px;min-height:34px;font-size:13px;font-weight:500;color:var(--mute);cursor:pointer}
 .grp button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible,.node:focus-visible{outline:2px solid var(--flow);outline-offset:2px}
-.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);padding:0 max(3.5vw,16px) 10px}
-.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
 .main{border-bottom:1px solid var(--line)}
 .lenshead{height:150px;padding:14px max(2.6vw,16px) 0;overflow:hidden;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .lens{position:relative;overflow:auto;height:max(420px,calc(100vh - 64px - 150px - var(--topb)));cursor:grab;scrollbar-width:thin;background:radial-gradient(1200px 500px at 20% 0,color-mix(in srgb,var(--flow) 6%,transparent),transparent 70%)}
@@ -70,11 +68,11 @@ button:focus-visible,.node:focus-visible{outline:2px solid var(--flow);outline-o
 .lvhead{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:2px 24px;align-items:baseline}
 .lvhead h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw;font-size:22px}
 .lvhead p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hint{grid-column:1/-1;font-size:12px;color:var(--mute);position:absolute;right:max(2.6vw,16px);top:4px}
 .lenshead{position:relative}
+.lenshead:empty{display:none}
+.lenshead:empty+.lens{height:max(420px,calc(100vh - 64px - var(--topb)))}
 .journey{display:flex;align-items:center;flex-wrap:nowrap;gap:0;height:44px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
 .journey::-webkit-scrollbar{display:none}
-.jempty{color:var(--mute);font-size:13px}
 .jlane{font:600 12px Inter;color:var(--mute);margin-right:10px}
 .jstep{flex:0 1 auto;min-width:0;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer;text-align:left;height:40px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jstep span{display:block;font-size:10.5px;font-weight:600;color:var(--mute)}
@@ -113,7 +111,6 @@ button.sink:hover{border-style:solid}
 .bub .node .v{flex:0 0 auto}.bub .node .vbar{flex:0 0 100%}
 .bub .node .tally,.bub .node .go{flex:0 0 auto}
 .bub{gap:10px}
-.codemode .hint{display:none}
 .blockcode{position:sticky;left:max(2.6vw,16px);width:min(1180px,calc(100vw - var(--sbw) - 2*max(2.6vw,16px)))}
 .codewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:22px;align-items:start}
 .cside{position:sticky;top:8px;max-height:calc(100vh - 240px);overflow:auto;animation:slidein .5s .3s cubic-bezier(.2,.75,.2,1) both}
@@ -343,6 +340,7 @@ html.sb-rail .sbtog svg{transform:scaleX(-1)}
 @media (max-width:760px){.lenshead{height:auto;padding-bottom:12px}.lens{height:auto;overflow:visible}.bar{height:auto;flex-wrap:wrap}.lvhead h2{white-space:normal;max-width:none}#fitb{display:none}.fitin{width:auto}.ports.outc{order:99}.journey,.portline{position:static;width:auto}.bubwrap.hasin{grid-template-columns:minmax(0,1fr)}.stage{width:auto}.lens{cursor:auto}.lvhead{position:static;width:auto}.grid{grid-template-columns:minmax(0,1fr)!important;gap:86px}.grid>*{grid-column:auto!important;grid-row:auto!important}.colh,.rowh{display:none}.node .stg{display:block}.bubwrap{grid-template-columns:minmax(0,1fr);gap:26px}.bub .node{width:100%!important;min-height:0!important}.sink{min-height:64px}.lvhead{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.bar{position:static}.sec{scroll-margin-top:60px}.kpis{grid-template-columns:minmax(0,1fr)}.lens{min-height:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wire{stroke-dashoffset:0}.flowline,.leakline{opacity:.9}.dot,.ldot{display:none}}
+.brand{padding-left:4px}.brand .bt{flex:none;width:168px}.navh{display:none}.toc a,.sbtog{padding-left:13px}
 </style>
 </head>
 <body>
@@ -388,7 +386,7 @@ html.sb-rail .sbtog svg{transform:scaleX(-1)}
   <button class="dtog" id="dtog" type="button" aria-pressed="false" aria-controls="panel">Details <b id="dcount"></b></button>
   <div class="grp" role="group" aria-label="Facet" id="rts"></div>
 </nav>
-<div class="legend" id="legend" style="padding-top:10px"></div>
+
 <div class="main">
   <div class="lenshead" id="lhead"></div>
   <div class="lens" id="lens" aria-live="polite"></div>
@@ -463,7 +461,7 @@ function journey(){if(focus==="root")return"";let top=focus;while(par[top]!=="ro
 
 let focus="root",sel=null,mode="all",rt="all",sevSel=ORDER.find(s=>F.some(f=>f.sev===s))||ORDER[0],ledSeen=false,rgen=0,gen=0;
 const lens=document.getElementById("lens"),panel=document.getElementById("panel");
-document.getElementById("legend").innerHTML=ORDER.map(s=>`<span style="--c:${SEV[s].c}">${SEV[s].n}</span>`).join("")+`<span style="--c:var(--flow)">Data moving along a wire</span>`;
+
 
 const modeOK=n=>mode==="all"||(n.modes||[]).includes(mode);
 const health=c=>`<div class="hs" aria-hidden="true">${ORDER.flatMap(s=>Array.from({length:c[s]},()=>`<i style="flex:1;background:${SEV[s].c}"></i>`)).join("")}</div><div class="tally">${ORDER.filter(s=>c[s]).map(s=>`<span><b style="color:${SEV[s].c}">${c[s]}</b> ${SEV[s].k.toLowerCase()}</span>`).join("")||"<span>no findings</span>"}</div>`;
@@ -477,7 +475,7 @@ function card(n,i,max,place){
   return `<button class="node${sel===n.id?" sel":""}${dim?" dim":""}" data-id="${n.id}" style="${st}" type="button">
   ${n.stg?`<span class="stg">${esc(n.stg)}</span>`:""}<span class="t">${brk(n.t)}</span><span class="s">${brk(n.s||"")}</span>${max!=null&&n.v!=null?`<span class="v">${n.v?fmt(n.v)+" "+esc(n.vlabel||idx[par[n.id]]?.vlabel||UNIT):"no rows today"}</span>`:""}${vb}${health(c)}${go?`<span class="go">${go} <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></span>`:""}</button>`}
 
-function head(n){return `<div class="lvhead"><span class="k">${esc(n.kind||"")}</span><h2>${esc(n.t)}</h2><p>${esc(n.d||"")}</p><span class="hint" hidden>Drag or scroll sideways to follow the flow →</span></div>`}
+function head(n){return `<div class="lvhead"><span class="k">${esc(n.kind||"")}</span><h2>${esc(n.t)}</h2><p>${esc(n.d||"")}</p></div>`}
 
 let lastC=0;
 function snakeCols(n,hasIn,hasOut){if(!fitOn||innerWidth<=760)return n;const pad=parseFloat(getComputedStyle(document.querySelector(".stage")||document.body).paddingLeft)||32;const avail=(lens.clientWidth-2*pad)/0.8-(hasIn?230:0)-(hasOut?230:0)+90;return Math.max(2,Math.min(n,Math.floor(avail/290+0.15)))}
@@ -541,7 +539,7 @@ function rect(el,R){const r=el.getBoundingClientRect(),k=K||1;return{l:(r.left-R
 let frameH=0;
 function sizeFrame(){const fbk=document.getElementById("fsback");if(fbk)fbk.hidden=focus==="root";if(document.body.classList.contains("fs")||innerWidth<=760){lens.style.height="";return}
   const sts=lens.querySelectorAll(".stage");if(!frameH&&focus==="root"&&mode==="all"&&sts.length===1&&K===1){const st=sts[0],box=st.querySelector(".fitin")||st.firstElementChild;if(box){const cs=getComputedStyle(st),h=box.offsetHeight+(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+16;if(h>0&&h<4000)frameH=Math.ceil(h)}}
-  lens.style.height=frameH?`max(420px, calc(100vh - 214px - var(--topb)), ${frameH}px)`:""}
+  lens.style.height=frameH?`max(420px, calc(100vh - ${focus==="root"?64:214}px - var(--topb)), ${frameH}px)`:""}
 let rzT=0;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(focus==="root"){frameH=0;sizeFrame()}},200)});
 function applyFit(st){const fit=st.querySelector(".fit"),box=st.querySelector(".fitin");K=1;if(!fit||!box)return;
   box.style.transform="none";fit.style.width="";fit.style.height="";
@@ -602,7 +600,7 @@ function addChip(g,x,y,text,o){const d=document.createElement("div");d.className
 
 const ro=new ResizeObserver(()=>{if(!cur)return;const n=idx[focus];if(n.kids&&n.id!=="root"&&n.layout!=="bubbles"&&n.cols&&n.cols.length===1){const c=snakeCols(n.rows.length,inPorts(n).length,outPorts(n).length);if(c!==lastC){render(null);return}}applyFit(cur);wires(cur)});
 function render(dir,originId){
-  gen++;const n=idx[focus];document.getElementById("lhead").innerHTML=(focus==="root"?`<div class="journey jempty">Click any block to zoom in${LANES.length>1?". The lane filter above keeps one lane on screen":""}.</div>`:journey())+head(n);const st=document.createElement("div");st.className="stage"+(n.kids?"":" codemode");st.innerHTML=levelHTML(n);
+  gen++;const n=idx[focus];document.getElementById("lhead").innerHTML=(focus==="root"?"":journey()+head(n));const st=document.createElement("div");st.className="stage"+(n.kids?"":" codemode");st.innerHTML=levelHTML(n);
   const old=cur;cur=st;
   if(old&&!reduce&&dir){
     const lr=lens.getBoundingClientRect();let ox="50%",oy="30%";
@@ -612,9 +610,9 @@ function render(dir,originId){
     st.style.transformOrigin=`${ox} ${oy}`;st.style.transform={in:"scale(.35)",out:"scale(1.9)",next:"translateX(38%)",prev:"translateX(-38%)"}[dir];st.classList.add("gone");
     lens.appendChild(st);
     requestAnimationFrame(()=>{old.style.transform={in:"scale(2.2)",out:"scale(.5)",next:"translateX(-38%)",prev:"translateX(38%)"}[dir];old.classList.add("gone");requestAnimationFrame(()=>{st.style.transform="none";st.classList.remove("gone")})});
-    setTimeout(()=>{old.remove();applyFit(st);sizeFrame();wires(st);const hn=document.querySelector("#lhead .hint");if(hn)hn.hidden=!(lens.scrollWidth>lens.clientWidth+8)},400);
+    setTimeout(()=>{old.remove();applyFit(st);sizeFrame();wires(st)},400);
   }else{lens.innerHTML="";lens.appendChild(st)}
-  ro.disconnect();ro.observe(lens);lens.scrollLeft=0;lens.scrollTop=0;requestAnimationFrame(()=>{applyFit(st);sizeFrame();wires(st);const hn=document.querySelector("#lhead .hint");if(hn)hn.hidden=!(lens.scrollWidth>lens.clientWidth+8)});
+  ro.disconnect();ro.observe(lens);lens.scrollLeft=0;lens.scrollTop=0;requestAnimationFrame(()=>{applyFit(st);sizeFrame();wires(st)});
   chrome();showPanel(sel||focus);
   try{history.replaceState(null,"",focus==="root"&&!sel?location.pathname:"#"+(sel||focus))}catch(e){}}
 
@@ -757,7 +755,7 @@ function setSb(rail,keep){const was=document.documentElement.classList.contains(
 setSb(document.documentElement.classList.contains("sb-rail"),false);
 const relayout=d=>setTimeout(()=>{frameH=0;if(HAS_MAP)render(null);curSec="";spy()},d);
 sbt.addEventListener("click",e=>{const ch=setSb(!document.documentElement.classList.contains("sb-rail"),true);if(e.detail)sbt.blur();if(ch)relayout(320)});
-function mapView(){if(innerWidth<=900||!HAS_MAP)return;const ch=setSb(true,false);let f=false;if(!fitOn){fitOn=true;fitb.setAttribute("aria-pressed",true);f=true}if(ch||f)relayout(ch?320:0)}
+function mapView(){if(innerWidth<=900||!HAS_MAP)return;const ch=setSb(true,false);if(ch)relayout(320)}
 function go(k){const el=document.getElementById("s-"+k);if(!el)return;drawer(false);if(k==="map")mapView();el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
 toc.addEventListener("click",e=>{const a=e.target.closest("[data-go-sec]");if(!a)return;e.preventDefault();if(e.detail)a.blur();go(a.dataset.goSec);mark(a.dataset.goSec)});
 let curSec="";function mark(k){if(k===curSec)return;curSec=k;const a=toc.querySelector(`[data-go-sec="${k}"]`);toc.querySelectorAll("a").forEach(x=>x.setAttribute("aria-current",x===a));if(a){ind.style.opacity=1;ind.style.height=a.offsetHeight+"px";ind.style.transform=`translateY(${a.parentNode.offsetTop}px)`}document.getElementById("mtsec").textContent=NAMES[k]||""}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.3
+
+- The Flow map opens at full size; Fit to screen is never switched on for the reader.
+- Sidebar icons stay in the same place when the rail expands: the title block keeps a fixed width, the Sections label is gone, and icons share one left offset.
+
+## 0.2.2
+
+- Flow map: the severity legend, the "click any block" and "drag sideways" hints, and the root title band are gone; the map starts right under the toolbar. Zoomed levels keep their title and description.
+
 ## 0.2.1
 
 - Insight cards are written for a newcomer: the title is the takeaway as a plain sentence of 3-8 words, the number uses the unit that makes the point, and the line says what it means in everyday words. The build warns on label-like titles, titles over 8 words, and cards that are all percentages.

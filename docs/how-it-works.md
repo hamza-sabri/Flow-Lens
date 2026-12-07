@@ -59,11 +59,10 @@ A risk stays a risk until someone measures it.
 
 | Part | What it shows |
 |---|---|
-| Sidebar | The chapters, numbered, with counts, and a marker on the chapter on screen. Collapse folds it to an icon rail that opens on hover (the default below 1600px wide, and remembered per browser); on phones a menu button opens it. Opening the Flow map from the sidebar collapses it and fits the map to the screen. |
+| Sidebar | The chapters, numbered, with counts, and a marker on the chapter on screen. Collapse folds it to an icon rail that opens on hover (the default below 1600px wide, and remembered per browser); on phones a menu button opens it. Opening the Flow map from the sidebar collapses it; the map opens at full size. |
 | Quick insights | A headline that states the worst finding, a short lede, the severity counts (click one to show only that severity in Actions; click it again to show all), and up to 5 top cards ranked by business impact. The first card spans the full width when the count is odd. |
 | Actions | One card per fix, worst first, with owner, effort, impact and who it affects. Ticks are kept in the reader's browser, and a progress bar counts them. Show opens the step on the map, or the code when there is no map. |
 | Control bar | Back, breadcrumbs, lane filter, Fit to screen, Full screen, the Details drawer, and an optional second filter (facet). |
-| Legend | The severity colours and the flowing-data marker. |
 | Journey strip | Where the current block sits in its lane, from source to output. Click any step to jump to it. |
 | The map | Blocks and wires. Wires carry animated dots in the direction data flows, volume labels, and red or amber drips where findings leak data. |
 | Code view | The deepest level: the cited lines with highlights, and the findings for that code beside them. |

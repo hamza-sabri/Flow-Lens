@@ -6,7 +6,7 @@ Point Claude at a codebase and ask something like *"where do we lose data in thi
 
 ![Flow-Lens demo: the sidebar collapsing and expanding, opening the flow map fitted to the screen, zooming into a step and down to its code, filtering by lane, filtering actions by severity and ticking one off](docs/demo.gif)
 
-*The demo page: the sidebar collapses and expands, opening the Flow map folds it away and fits the map, a click zooms into a step and down to the exact code with its finding, the lane filter keeps one lane on screen, the severity counts filter the actions, and actions tick off as they are done.*
+*The demo page: the sidebar collapses and expands, opening the Flow map folds it away, a click zooms into a step and down to the exact code with its finding, the lane filter keeps one lane on screen, the severity counts filter the actions, and actions tick off as they are done.*
 
 [![One-minute promo: from the prompt in Claude to the lens, zooming down to the code](promo/brag-output/brag.jpg)](promo/brag-output/brag.mp4)
 
