@@ -59,7 +59,7 @@ A risk stays a risk until someone measures it.
 
 | Part | What it shows |
 |---|---|
-| Sidebar | The chapters, numbered, with counts, a marker on the chapter on screen, and a light/dark/auto switch. On laptops it is an icon rail that opens on hover; on phones a menu button opens it. |
+| Sidebar | The chapters, numbered, with counts, a marker on the chapter on screen, and a light/dark/auto switch. Collapse folds it to an icon rail that opens on hover (the default below 1600px wide, and remembered per browser); on phones a menu button opens it. Opening the Flow map from the sidebar collapses it and fits the map to the screen. |
 | Quick insights | A headline that states the worst finding, a short lede, the severity counts (click one to show only that severity in Actions; click it again to show all), and up to 5 top cards ranked by business impact. The first card spans the full width when the count is odd. |
 | Actions | One card per fix, worst first, with owner, effort, impact and who it affects. Ticks are kept in the reader's browser, and a progress bar counts them. Show opens the step on the map, or the code when there is no map. |
 | Control bar | Back, breadcrumbs, lane filter, Fit to screen, Full screen, the Details drawer, and an optional second filter (facet). |
@@ -86,7 +86,7 @@ In/out ports are drawn automatically from the parent's edges, so every level sho
 |---|---|
 | Click a block | Zoom one level in. |
 | Back, or Esc | Zoom one level out. Esc also closes the Details drawer and leaves full screen. |
-| Sidebar | Jump to any chapter. |
+| Sidebar | Jump to any chapter; Collapse / Expand at the bottom. |
 | Action checkbox | Mark an action done; kept in this browser. |
 | Severity count | Show only that severity in Actions; click it again for all. |
 | Lane filter | Keep one lane on screen; the findings list follows the same filter. |

@@ -7,20 +7,24 @@
   "lede": "A made-up two-channel orders pipeline, read from the files in `demo-src/`. Click any block to zoom in, and keep going until you reach the code.",
   "kpis": [
    {
+    "t": "App cents lost",
     "v": "every app order",
-    "l": "has its cents cut off by `int()` before it reaches the warehouse",
+    "l": "`int()` cuts the cents before the warehouse",
     "loss": true
    },
    {
+    "t": "New stores dropped",
     "v": "new stores",
-    "l": "drop out of web orders in an INNER JOIN until `dim.stores` catches up",
+    "l": "INNER JOIN drops them until `dim.stores` catches up",
     "loss": true
    },
    {
+    "t": "Unsized risks",
     "v": "4 risks",
-    "l": "can lose or bend data depending on what arrives; none sized yet"
+    "l": "can lose or bend data; none measured yet"
    },
    {
+    "t": "Works well",
     "v": "1 good",
     "l": "dedup keeps the latest version of each order"
    }

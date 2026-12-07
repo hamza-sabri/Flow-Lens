@@ -37,7 +37,7 @@ Every page made with this skill follows these rules. They exist so that engineer
 4. **One renderer.** Never hand-build the page or add your own CSS or scripts. Everything goes through the spec and `assets/template.html`, so every page looks the same in light, dark and on a phone.
 5. **Plain words.** Short sentences, numbers with their date and source, no hype.
 
-Readers jump between chapters from the sidebar (an icon rail on laptops that opens on hover, a menu on phones), switch light and dark, and tick actions off; ticks stay in their browser. On the map they can filter by lane, fit it to the screen, open it full screen (map only), drag to pan, open a details drawer, and link straight to any block with `#block-id`.
+Readers jump between chapters from the sidebar (collapsible to an icon rail that opens on hover; a menu on phones). Opening the Flow map from the sidebar collapses it and fits the map to the screen, switch light and dark, and tick actions off; ticks stay in their browser. On the map they can filter by lane, fit it to the screen, open it full screen (map only), drag to pan, open a details drawer, and link straight to any block with `#block-id`.
 
 ## Requirements
 
@@ -133,7 +133,7 @@ Rules:
 - Don't sugar-coat, and don't inflate. A `risk` stays a risk until someone measures it. Never call one "not blocking" without a number.
 - Take numbers from existing measurements, logs or reports, and cite them. If you'd have to run an expensive query to get one, ask first. Otherwise leave the number empty and say so in the notes.
 - Record what works well too (`good`), so the team knows what to expand.
-- Pick the top cards (`kpis`, at most 5) by business impact, not by how well each one is measured. A loss the business cares about most goes first, even if it is only an estimate, labelled as one. Ask the person which loss hurts the business most if the code and docs don't say.
+- Pick the top cards (`kpis`, at most 5) by business impact, not by how well each one is measured. Give each a title of 2-4 words that names the insight (`t`), the number (`v`) and one short line (`l`). A loss the business cares about most goes first, even if it is only an estimate, labelled as one. Ask the person which loss hurts the business most if the code and docs don't say.
 - Open each cited range and read the highlighted lines before you rely on them. The build prints the first line of every highlight so you can check it.
 
 ### 5. Write the spec

@@ -179,6 +179,13 @@ def main():
         warnings.append("no kpis: the Quick insights chapter needs at least one card with the biggest business impact")
     if not meta.get("headline"):
         warnings.append("no headline: state the main finding in one sentence")
+    for i, k in enumerate(meta.get("kpis", [])[:5], 1):
+        if not k.get("t"):
+            warnings.append(f"kpi {i}: no t; give each card a title of 2-4 words that names the insight")
+        elif len(str(k["t"]).split()) > 5:
+            warnings.append(f"kpi {i}: title has {len(str(k['t']).split())} words; keep it to 2-4")
+        if len(str(k.get("l", ""))) > 80:
+            warnings.append(f"kpi {i}: l is {len(str(k['l']))} characters; keep it to one short line and move detail to the finding")
     if len(meta.get("kpis", [])) > 5:
         warnings.append(f"{len(meta['kpis'])} kpis: only the first 5 are shown, so put the biggest business impact first")
     for c in spec.get("coverage", []):

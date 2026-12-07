@@ -7,18 +7,21 @@
   "lede": "A report without a flow map: a short review of the made-up `demo-src/` code. Every finding links to the lines behind it.",
   "kpis": [
    {
+    "t": "Wrong store average",
     "v": "every store",
-    "l": "gets a wrong average order value when daily volumes differ",
+    "l": "averages of daily averages skew busy days",
     "loss": true
    },
    {
+    "t": "App cents lost",
     "v": "every app order",
-    "l": "loses its cents in `int()` before the warehouse",
+    "l": "`int()` cuts the cents before the warehouse",
     "loss": true
    },
    {
+    "t": "Unsized risks",
     "v": "2 risks",
-    "l": "can bend numbers depending on what arrives; not sized"
+    "l": "can bend numbers; not measured yet"
    }
   ],
   "coverageLede": "Demo only: this review read every file in `demo-src/` and ran nothing.",
