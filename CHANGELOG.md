@@ -2,6 +2,7 @@
 
 ## 0.2.0
 
+- Sidebar footer removed (source line and theme switch); the page follows the system light or dark setting.
 - Sidebar collapses to an icon rail with a Collapse / Expand button, remembered per browser. Opening the Flow map from the sidebar collapses it and fits the map; fit can now shrink the map further so wide maps fit a laptop screen.
 - Insight cards get a short title (`t`): title, number, one line. The build warns on a missing title, a title over 5 words, or a line over 80 characters.
 - Page standard: every page has the same numbered chapters in a fixed order, shown in a sidebar: Quick insights, Actions, Flow map, Findings, Coverage, Method & notes. Empty chapters are left out and the rest renumber.

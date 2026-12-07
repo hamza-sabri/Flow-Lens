@@ -2,7 +2,6 @@
  "meta": {
   "title": "Orders code review (demo)",
   "kind": "Code review · demo",
-  "source": "demo-src · made-up code",
   "headline": "The revenue API averages averages, so busy days count the same as quiet ones",
   "lede": "A report without a flow map: a short review of the made-up `demo-src/` code. Every finding links to the lines behind it.",
   "kpis": [

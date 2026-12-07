@@ -249,11 +249,6 @@ button.sink:hover{border-style:solid}
 .badge{flex:none;font:600 11.5px/1.5 Inter,sans-serif;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--mute)}
 .badge.l{color:var(--loss);border-color:color-mix(in srgb,var(--loss) 40%,var(--line))}
 .badge.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,var(--line))}
-.sfoot{margin-top:auto;padding:14px 6px 2px;border-top:1px solid var(--line);display:grid;gap:10px}
-.sfoot .src{font-size:12px;color:var(--mute);overflow-wrap:anywhere;padding:0 4px}
-.theme{display:flex;gap:2px;background:var(--sf2);border:1px solid var(--line);border-radius:10px;padding:3px}
-.theme button{flex:1;background:none;border:0;border-radius:7px;min-height:30px;font-size:12px;font-weight:500;color:var(--mute);cursor:pointer}
-.theme button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .mtop{display:none}
 .scrim{display:none}
 .chap{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:600 12px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
@@ -310,19 +305,17 @@ button.sink:hover{border-style:solid}
 .side,.page{transition:width .28s cubic-bezier(.2,.75,.2,1),margin-left .28s cubic-bezier(.2,.75,.2,1),box-shadow .28s}
 html.sb-rail{--sbw:68px}
 html.sb-rail .side{width:68px;overflow-x:hidden}
-html.sb-rail .side .bt,html.sb-rail .side .navh,html.sb-rail .side .lbl,html.sb-rail .side .badge,html.sb-rail .side .sfoot>*{opacity:0;transition:opacity .15s}
+html.sb-rail .side .bt,html.sb-rail .side .navh,html.sb-rail .side .lbl,html.sb-rail .side .badge{opacity:0;transition:opacity .15s}
 html.sb-rail .side .navh{height:0;padding:0;overflow:hidden}
 html.sb-rail .side:hover,html.sb-rail .side:focus-within{width:248px;box-shadow:16px 0 40px rgb(0 0 0/.16)}
-html.sb-rail .side:hover .bt,html.sb-rail .side:hover .lbl,html.sb-rail .side:hover .badge,html.sb-rail .side:hover .sfoot>*,html.sb-rail .side:focus-within .bt,html.sb-rail .side:focus-within .lbl,html.sb-rail .side:focus-within .badge,html.sb-rail .side:focus-within .sfoot>*{opacity:1;transition-delay:.08s}
+html.sb-rail .side:hover .bt,html.sb-rail .side:hover .lbl,html.sb-rail .side:hover .badge,html.sb-rail .side:focus-within .bt,html.sb-rail .side:focus-within .lbl,html.sb-rail .side:focus-within .badge{opacity:1;transition-delay:.08s}
 html.sb-rail .side .brand{padding-left:4px}
 html.sb-rail .toc a,html.sb-rail .sbtog{padding-left:13px}
 html.sb-rail .toc a .dot{display:block}
 html.sb-rail .side:hover .toc a .dot,html.sb-rail .side:focus-within .toc a .dot{display:none}
 html.sb-rail .sbtog svg{transform:scaleX(-1)}
-html.sb-rail .side:not(:hover):not(:focus-within) .sfoot{display:none}
-html.sb-rail .side:not(:hover):not(:focus-within) .sbtog{margin-top:auto}
 }
-.sbtog{display:flex;align-items:center;gap:11px;width:100%;margin-top:8px;padding:9px 10px;min-height:42px;border:0;border-radius:11px;background:none;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.sbtog{display:flex;align-items:center;gap:11px;width:100%;margin-top:auto;padding:9px 10px;min-height:42px;border:0;border-radius:11px;background:none;color:var(--mute);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
 .sbtog:hover{color:var(--ink);background:var(--sf2)}
 .sbtog:focus-visible{outline:2px solid var(--flow);outline-offset:-2px}
 .sbtog svg{flex:none;width:18px;height:18px;transition:transform .28s}
@@ -357,7 +350,6 @@ html.sb-rail .side:not(:hover):not(:focus-within) .sbtog{margin-top:auto}
   <div class="brand"><span class="logo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.6 12.6 4.4 4.4"/><path d="M5.5 9.5c1.2-2.2 2.4-2.2 3.2 0s2 2.2 3.1 0"/></svg></span><div class="bt"><b id="sbtitle"></b><span id="sbkind"></span></div></div>
   <div class="navh">Sections</div>
   <nav><ol class="toc" id="toc"><li class="tocind" id="tocind" aria-hidden="true"></li></ol></nav>
-  <div class="sfoot"><div class="src" id="sbsrc"></div><div class="theme" role="group" aria-label="Theme" id="theme"><button type="button" data-t="auto">Auto</button><button type="button" data-t="light">Light</button><button type="button" data-t="dark">Dark</button></div></div>
   <button type="button" class="sbtog" id="sbtog" aria-label="Collapse sidebar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3" width="13" height="12" rx="2.5"/><path d="M7 3v12M12 7l-2 2 2 2"/></svg><span class="lbl">Collapse</span></button>
 </aside>
 <div class="scrim" id="scrim"></div>
@@ -723,7 +715,6 @@ const svg=k=>`<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-
 const ttl=M.title||M.headline||"Report";
 document.getElementById("sbtitle").textContent=ttl;document.getElementById("mttitle").textContent=ttl;
 document.getElementById("sbkind").textContent=M.kind||(HAS_MAP?"Flow Lens · pipeline map":"Flow Lens · report");
-document.getElementById("sbsrc").innerHTML=rich(M.source||"");
 document.getElementById("ledlede").textContent="Confirmed: the code certainly loses or bends data; the size is given where it was measured. Risk: the code can lose or bend data depending on what arrives, and nobody has sized it yet."+(HAS_MAP?(LANES.length>1?" The lane filter on the map applies here too.":"")+" Show opens the step on the map.":" Code opens the lines behind each finding.");
 const cnt=s=>F.filter(f=>f.sev===s).length;
 const KEY="flowlens:"+(M.title||location.pathname)+":done";let done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(_){}
@@ -774,9 +765,6 @@ const els=list.map(k=>[k,document.getElementById("s-"+k)]);
 let tk=0;function spy(){tk=0;if(document.body.classList.contains("fs"))return;const line=Math.min(innerHeight*.35,260);let k=els[0][0];for(const[n,el]of els){if(el.getBoundingClientRect().top<=line)k=n}if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=els[els.length-1][0];mark(k)}
 addEventListener("scroll",()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener("resize",()=>{curSec="";spy()});spy();
 if(!reduce&&"IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("seen");io.unobserve(x.target)}}),{threshold:.08});els.forEach(([,el])=>io.observe(el))}else els.forEach(([,el])=>el.classList.add("seen"));
-const th=document.getElementById("theme");const setT=t=>{if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);[...th.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));try{localStorage.setItem("flowlens:theme",t)}catch(_){}};
-let t0="auto";try{t0=localStorage.getItem("flowlens:theme")||"auto"}catch(_){}setT(t0);
-th.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)setT(b.dataset.t)});
 }
 const start=location.hash.slice(1);
 if(HAS_MAP&&start&&idx[start]){if(zoomable(idx[start]))focus=start;else{focus=par[start];sel=start}}

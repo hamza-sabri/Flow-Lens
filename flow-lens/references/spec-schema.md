@@ -23,7 +23,6 @@ Chapters with nothing in them are left out and the rest renumber.
 |---|---|
 | `title` | Browser tab title and the name at the top of the sidebar. |
 | `kind` | Small label under the name in the sidebar, e.g. `"Pipeline audit"`, `"Code review"`, `"Incident write-up"`. |
-| `source` | Short line at the bottom of the sidebar saying what was read, e.g. `"main · a1b2c3d · 3 Mar"`. |
 | `headline` | One sentence that states the main finding, not the topic. "Orders lose 3% between checkout and the warehouse" beats "Orders pipeline overview". |
 | `lede` | 1–3 sentences: scope, the code version it was read from (branch + short sha + date), how to use the page. Backticks become `code`. |
 | `kpis` | Up to 5 cards at the top, `{"t": "Rows lost in joins", "v": "12,400 rows", "l": "2.0% dropped on 3 Mar, with no count", "loss": true}`. `t` is the card's title: 2-4 words that name the insight. `v` is the number. `l` is one short line (under 80 characters) with the date or source; longer detail belongs in the finding. Order them by business impact, biggest first: the first card is drawn full width when the count is odd. A business-critical loss that hasn't been measured still belongs here, with an honest estimate and its source ("~50%, team lead's estimate, not measured yet"). Each needs a number and a date or source. `loss: true` colours it red. |

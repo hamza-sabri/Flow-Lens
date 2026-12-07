@@ -27,7 +27,7 @@ All visible content comes from the spec:
 | Where on the page | Spec field |
 |---|---|
 | Browser tab, sidebar name, headline, lede | `meta.title`, `meta.headline`, `meta.lede` |
-| Sidebar label and source line | `meta.kind`, `meta.source` |
+| Sidebar label | `meta.kind` |
 | Actions | `x`, `owner`, `effort`, `act`, `prio` on findings |
 | Top cards | `meta.kpis` (up to 5) |
 | Method & notes boxes | `meta.notes` |
